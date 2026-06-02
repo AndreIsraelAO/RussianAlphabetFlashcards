@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кириллица — Alfabeto Russo Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --ink: #0a0a0f;
+  --paper: #f4f0e8;
+  --paper2: #ece8df;
+  --gold: #b8860b;
+  --gold-light: #d4a017;
+  --gold-pale: #f0e0a0;
+  --red: #8b1a1a;
+  --red-light: #c0392b;
+  --teal: #1a4a4a;
+  --teal-light: #2d6b6b;
+  --muted: #7a7062;
+  --border: #d0c8b8;
+  --border2: #e0d8c8;
+  --card-shadow: 0 8px 40px rgba(10,10,15,0.18), 0 2px 8px rgba(10,10,15,0.1);
+  --card-shadow-hover: 0 16px 60px rgba(10,10,15,0.25), 0 4px 16px rgba(10,10,15,0.12);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --r: 16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Grain overlay ─── */
+body::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9999;
+  opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─── Layout shell ─── */
+#app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* ─── Sidebar ─── */
+#sidebar {
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid #1a1a22;
+  z-index: 10;
+}
+
+.brand {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.brand-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.brand-sub {
+  font-size: 0.65rem;
+  color: rgba(244,240,232,0.35);
+  margin-top: 0.4rem;
+  letter-spacing: 0.05em;
+}
+
+/* Nav items */
+.nav-section {
+  margin-bottom: 1.8rem;
+}
+
+.nav-section-title {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.28em;
+  color: rgba(244,240,232,0.3);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  padding-left: 0.5rem;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  color: rgba(244,240,232,0.55);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: left;
+  margin-bottom: 0.25rem;
+}
+
+.nav-btn .icon { font-size: 1rem; flex-shrink: 0; opacity: 0.7; }
+.nav-btn:hover { background: rgba(255,255,255,0.06); color: var(--paper); }
+.nav-btn.active { background: rgba(184,134,11,0.15); color: var(--gold-light); border: 1px solid rgba(184,134,11,0.25); }
+.nav-btn.active .icon { opacity: 1; }
+
+/* Voice status */
+.voice-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  margin-top: auto;
+  margin-bottom: 0.75rem;
+}
+
+.v-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(244,240,232,0.2); flex-shrink: 0;
+  transition: background 0.3s;
+}
+.v-dot.ok { background: #4ade80; box-shadow: 0 0 6px #4ade8066; }
+.v-dot.err { background: #f87171; }
+
+#voice-label {
+  font-size: 0.6rem;
+  color: rgba(244,240,232,0.4);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+/* Stats sidebar */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.stat-box .num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.stat-box .lbl {
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  color: rgba(244,240,232,0.35);
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+/* ─── Main area ─── */
+#main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Top bar */
+#topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2.5rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border2);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  transition: all 0.18s;
+}
+.group-chip:hover { border-color: var(--gold); color: var(--gold); }
+.group-chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.topbar-right { display: flex; align-items: center; gap: 1rem; }
+
+.mode-toggle {
+  display: flex;
+  background: var(--paper2);
+  border-radius: 99px;
+  padding: 3px;
+  border: 1px solid var(--border2);
+}
+
+.mode-pill {
+  padding: 0.35rem 1rem;
+  border-radius: 99px;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.mode-pill.active { background: var(--ink); color: var(--paper); }
+
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: all 0.18s;
+}
+.icon-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(184,134,11,0.06); }
+
+/* ─── Panels ─── */
+.panel { display: none; flex: 1; flex-direction: column; }
+.panel.active { display: flex; }
+
+/* ─── FLASHCARD PANEL ─── */
+#panel-flash {
+  padding: 2.5rem;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Progress */
+.progress-track {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+}
+
+.progress-bar-wrap {
+  height: 3px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--red-light));
+  border-radius: 99px;
+  transition: width 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Card scene */
+.scene-wrap {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.scene {
+  width: 100%;
+  height: 420px;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+
+.card-inner.flipped { transform: rotateY(180deg); }
+
+.face {
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  padding: 2rem;
+}
+
+.face-front {
+  background: var(--paper);
+  position: relative;
+}
+
+/* Decorative corner marks */
+.face-front::before, .face-front::after {
+  content: '';
+  position: absolute;
+  width: 40px; height: 40px;
+  border-color: var(--gold-pale);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.6;
+}
+.face-front::before { top: 1rem; left: 1rem; border-top-width: 2px; border-left-width: 2px; border-radius: 4px 0 0 0; }
+.face-front::after  { bottom: 1rem; right: 1rem; border-bottom-width: 2px; border-right-width: 2px; border-radius: 0 0 4px 0; }
+
+.face-back {
+  background: var(--ink);
+  color: var(--paper);
+  transform: rotateY(180deg);
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1.5rem 1.75rem;
+}
+
+/* Front content */
+.front-num {
+  position: absolute;
+  top: 1.1rem; left: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+}
+
+.front-tag-wrap {
+  position: absolute;
+  top: 1rem; right: 1.2rem;
+}
+
+.letter-tag {
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  padding: 0.22rem 0.65rem;
+  border-radius: 99px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.tag-vogal    { background: rgba(184,134,11,0.12); color: var(--gold); border: 1px solid rgba(184,134,11,0.25); }
+.tag-consoante{ background: rgba(45,107,107,0.12); color: var(--teal-light); border: 1px solid rgba(45,107,107,0.25); }
+.tag-semivogal{ background: rgba(139,26,26,0.1);  color: var(--red-light); border: 1px solid rgba(139,26,26,0.2); }
+.tag-sinal    { background: rgba(122,112,98,0.1); color: var(--muted); border: 1px solid var(--border); }
+
+.letter-display {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.l-upper {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 0.85;
+}
+
+.l-lower {
+  font-family: var(--font-display);
+  font-size: 5.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 0.9;
+  padding-bottom: 0.1em;
+}
+
+.front-hint {
+  position: absolute;
+  bottom: 1rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  opacity: 0.5;
+}
+
+/* Back content */
+.back-header {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.back-letter-wrap { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.back-letter {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.back-name {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: rgba(244,240,232,0.4);
+}
+
+.back-pron {
+  font-size: 0.9rem;
+  color: rgba(244,240,232,0.85);
+  line-height: 1.4;
+  margin-top: 0.2rem;
+  max-width: 200px;
+}
+
+.back-pron em { color: var(--gold-light); font-style: normal; font-weight: 600; }
+
+.snd-btn {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: rgba(184,134,11,0.12);
+  border: 1px solid rgba(184,134,11,0.25);
+  color: var(--gold-light);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.snd-btn:hover { background: rgba(184,134,11,0.25); border-color: var(--gold-light); }
+.snd-btn.playing { animation: pulse-gold 0.8s ease infinite alternate; }
+
+@keyframes pulse-gold {
+  from { box-shadow: 0 0 0 0 rgba(184,134,11,0.5); }
+  to   { box-shadow: 0 0 0 10px rgba(184,134,11,0); }
+}
+
+/* Tag on back */
+.back-tag-wrap { margin-bottom: 0.8rem; }
+
+/* Word examples */
+.examples-label {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.22em;
+  color: rgba(244,240,232,0.3);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.examples { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+
+.word-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  transition: background 0.15s;
+}
+.word-row:hover { background: rgba(255,255,255,0.07); }
+
+.word-ru {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--paper);
+  min-width: 90px;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.word-info { flex: 1; min-width: 0; }
+
+.word-pt {
+  font-size: 0.65rem;
+  color: var(--gold-pale);
+  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+}
+
+.word-tr {
+  font-size: 0.58rem;
+  color: rgba(244,240,232,0.4);
+  margin-top: 0.1rem;
+}
+
+.word-snd {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(244,240,232,0.5);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.word-snd:hover { background: rgba(184,134,11,0.15); border-color: rgba(184,134,11,0.3); color: var(--gold-light); }
+.word-snd.playing { animation: pulse-gold 0.8s ease infinite alternate; }
+
+/* Keyboard shortcut hints */
+.back-hints {
+  position: absolute;
+  bottom: 1rem; right: 1.2rem;
+  display: flex; gap: 0.4rem;
+  align-items: center;
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(244,240,232,0.3);
+}
+
+/* Controls */
+.card-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.ctrl-btn {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--muted);
+  transition: all 0.18s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.ctrl-btn:hover { border-color: var(--gold); color: var(--ink); background: var(--paper2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.ctrl-btn:active { transform: translateY(0); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+.ctrl-btn-primary {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+  padding: 0.75rem 2.5rem;
+}
+.ctrl-btn-primary:hover { background: #1a1a28; color: var(--paper); border-color: #1a1a28; }
+
+/* ─── ALPHABET GRID PANEL ─── */
+#panel-grid {
+  padding: 2rem 2.5rem;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.grid-section-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.alpha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 0.75rem;
+}
+
+.alpha-cell {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: var(--paper2);
+  border: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s;
+  position: relative;
+  gap: 0.2rem;
+}
+.alpha-cell:hover { border-color: var(--gold); background: rgba(184,134,11,0.06); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.alpha-cell.current-cell { border-color: var(--gold); background: rgba(184,134,11,0.08); box-shadow: 0 0 0 3px rgba(184,134,11,0.15); }
+.alpha-cell.seen-cell { border-color: var(--teal-light); }
+.alpha-cell.mastered-cell { border-color: #4ade80; background: rgba(74,222,128,0.05); }
+
+.alpha-letter { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; }
+.alpha-name   { font-size: 0.45rem; font-family: var(--font-mono); color: var(--muted); letter-spacing: 0.05em; }
+
+/* mastered badge */
+.alpha-cell .badge {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #4ade80;
+  display: none;
+  font-size: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.alpha-cell.mastered-cell .badge { display: flex; }
+
+/* ─── QUIZ PANEL ─── */
+#panel-quiz {
+  padding: 2.5rem;
+  align-items: center;
+  gap: 2rem;
+}
+
+.quiz-header {
+  text-align: center;
+  width: 100%;
+  max-width: 520px;
+}
+
+.quiz-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.quiz-sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  letter-spacing: 0.06em;
+}
+
+.quiz-progress {
+  width: 100%;
+  max-width: 520px;
+}
+
+.quiz-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--paper);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.quiz-question {
+  text-align: center;
+}
+
+.quiz-q-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  margin-bottom: 0.75rem;
+}
+
+.quiz-letter {
+  font-family: var(--font-display);
+  font-size: 7rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.quiz-opt {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--paper2);
+  border: 1.5px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: left;
+  color: var(--ink);
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--gold); background: rgba(184,134,11,0.06); }
+.quiz-opt.correct { background: rgba(74,222,128,0.12); border-color: #4ade80; color: #166534; }
+.quiz-opt.wrong   { background: rgba(248,113,113,0.12); border-color: #f87171; color: #991b1b; }
+.quiz-opt:disabled { cursor: default; }
+
+.quiz-opt .opt-letter {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+
+.quiz-result {
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  min-height: 1.5rem;
+}
+.quiz-result.correct { color: #166534; }
+.quiz-result.wrong   { color: #991b1b; }
+
+.quiz-next-btn {
+  padding: 0.75rem 2.5rem;
+  border-radius: 12px;
+  background: var(--ink); color: var(--paper);
+  border: none; cursor: pointer;
+  font-family: var(--font-body); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: all 0.18s;
+  display: none;
+}
+.quiz-next-btn.visible { display: block; }
+.quiz-next-btn:hover { background: #1a1a28; transform: translateY(-1px); }
+
+.quiz-done-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.quiz-done-card.visible { display: flex; }
+
+.done-score {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.done-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244,240,232,0.4);
+  font-family: var(--font-mono);
+}
+
+.done-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.done-sub { font-size: 0.78rem; color: rgba(244,240,232,0.55); line-height: 1.5; }
+
+/* ─── STATS PANEL ─── */
+#panel-stats {
+  padding: 2.5rem;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.stats-page-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.stats-card {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stats-card .icon { font-size: 1.5rem; }
+.stats-card .val {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+}
+.stats-card .lbl {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.perf-section-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.perf-bars { display: flex; flex-direction: column; gap: 0.6rem; max-width: 480px; }
+
+.perf-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.perf-bar-letter {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  width: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.perf-bar-track {
+  flex: 1;
+  height: 8px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.perf-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--teal-light), var(--gold));
+  transition: width 0.6s ease;
+}
+
+.perf-bar-pct {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  width: 35px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ─── Mini grid ─── */
+.mini-grid-section {
+  width: 100%;
+  max-width: 540px;
+}
+
+.mgs-label {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 4px;
+}
+
+.mini-cell {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.12s;
+  color: var(--muted);
+}
+.mini-cell:hover { border-color: var(--gold); color: var(--ink); }
+.mini-cell.mc-current { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.mini-cell.mc-seen    { color: var(--ink); border-color: var(--border); }
+.mini-cell.mc-mastered{ border-color: #4ade80; color: #166534; }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  #app { grid-template-columns: 1fr; }
+  #sidebar { display: none; }
+  #panel-flash, #panel-quiz, #panel-stats { padding: 1.5rem 1rem; }
+  #panel-grid { padding: 1.5rem 1rem; }
+  #topbar { padding: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+  .l-upper { font-size: 6rem; }
+  .l-lower { font-size: 4rem; }
+  .scene { height: 380px; }
+  .mini-grid { grid-template-columns: repeat(8, 1fr); }
+  .quiz-options { grid-template-columns: 1fr; }
+}
+
+/* ─── Slide in animation for card nav ─── */
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.scene.nav-right { animation: slideRight 0.3s ease both; }
+.scene.nav-left  { animation: slideLeft  0.3s ease both; }
+
+/* ─── Tooltip ─── */
+[title] { position: relative; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--paper2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+#sidebar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+#sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ─── SIDEBAR ─── -->
+<aside id="sidebar">
+  <div class="brand">
+    <div class="brand-label">Кириллица</div>
+    <div class="brand-title">Alfabeto<br><em>Russo</em></div>
+    <div class="brand-sub">33 letras · audio nativo · quiz adaptativo</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Estudo</div>
+    <button class="nav-btn active" onclick="showPanel('flash')" id="nav-flash">
+      <span class="icon">🃏</span> Flashcards
+    </button>
+    <button class="nav-btn" onclick="showPanel('grid')" id="nav-grid">
+      <span class="icon">⌨️</span> Alfabeto
+    </button>
+    <button class="nav-btn" onclick="showPanel('quiz')" id="nav-quiz">
+      <span class="icon">🧠</span> Quiz
+    </button>
+    <button class="nav-btn" onclick="showPanel('stats')" id="nav-stats">
+      <span class="icon">📊</span> Progresso
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Sessão</div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="num" id="sb-vistas">0</div>
+        <div class="lbl">Vistas</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="sb-dom">0</div>
+        <div class="lbl">Quiz ✓</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="sb-streak">0</div>
+        <div class="lbl">Streak</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="sb-acc">—</div>
+        <div class="lbl">Precisão</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="nav-btn" onclick="resetProgress()" style="color:rgba(244,240,232,0.3);margin-top:auto;">
+    <span class="icon">↺</span> Reiniciar progresso
+  </button>
+
+  <div class="voice-status">
+    <div class="v-dot" id="voice-dot"></div>
+    <span id="voice-label">Verificando síntese…</span>
+  </div>
+</aside>
+
+<!-- ─── MAIN ─── -->
+<main id="main">
+
+  <!-- Topbar -->
+  <div id="topbar">
+    <div class="topbar-left">
+      <button class="group-chip active" onclick="filterGroup('todos')" data-group="todos">Todos</button>
+      <button class="group-chip" onclick="filterGroup('vogal')" data-group="vogal">Vogais</button>
+      <button class="group-chip" onclick="filterGroup('consoante')" data-group="consoante">Consoantes</button>
+      <button class="group-chip" onclick="filterGroup('sinal')" data-group="sinal">Sinais</button>
+    </div>
+    <div class="topbar-right">
+      <div class="mode-toggle">
+        <button class="mode-pill active" onclick="setMode('seq')" id="mpill-seq">Seq</button>
+        <button class="mode-pill" onclick="setMode('rand')" id="mpill-rand">Aleat</button>
+      </div>
+      <button class="icon-btn" onclick="speakCurrent()" title="Ouvir (S)">🔊</button>
+      <button class="icon-btn" onclick="toggleAutoflip()" title="Auto-virar" id="auto-btn">⏱</button>
+    </div>
+  </div>
+
+  <!-- ─── FLASHCARD PANEL ─── -->
+  <div class="panel active" id="panel-flash">
+
+    <div class="progress-track">
+      <div class="progress-meta">
+        <span id="prog-label" style="font-size:0.62rem">1 / 33</span>
+        <span id="prog-pct" style="font-size:0.62rem">3%</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="prog-fill" style="width:3%"></div>
+      </div>
+    </div>
+
+    <div class="scene-wrap">
+      <div class="scene" id="scene" onclick="flipCard()">
+        <div class="card-inner" id="card">
+
+          <div class="face face-front">
+            <div class="front-num" id="card-num">01 / 33</div>
+            <div class="front-tag-wrap">
+              <span class="letter-tag tag-vogal" id="front-tag">vogal</span>
+            </div>
+            <div class="letter-display">
+              <div class="l-upper" id="front-upper">А</div>
+              <div class="l-lower" id="front-lower">а</div>
+            </div>
+            <div class="front-hint" id="front-hint">clique para revelar</div>
+          </div>
+
+          <div class="face face-back">
+            <div class="card-number" id="card-num-back" style="position:absolute;top:1rem;left:1.4rem;font-family:var(--font-mono);font-size:0.52rem;color:rgba(244,240,232,0.25);letter-spacing:0.15em;">01 / 33</div>
+
+            <button class="snd-btn" id="sound-btn"
+              onclick="event.stopPropagation(); speakText(currentLetter().speak,'sound-btn')"
+              style="position:absolute;top:0.85rem;right:1.2rem;" title="Ouvir (S)">🔊</button>
+
+            <div class="back-header">
+              <div class="back-letter-wrap">
+                <div class="back-letter" id="back-letter">А а</div>
+                <div class="back-name" id="back-name">Nome: а</div>
+                <div class="back-pron" id="back-pron">como <em>a</em> em "casa"</div>
+              </div>
+            </div>
+
+            <div class="back-tag-wrap">
+              <span class="letter-tag" id="back-tag-el">vogal</span>
+            </div>
+
+            <div class="examples-label">Exemplos</div>
+            <div class="examples" id="examples"></div>
+
+            <div class="back-hints" style="position:absolute;bottom:0.9rem;right:1.2rem;display:flex;gap:0.4rem;">
+              <span class="kbd">← →</span>
+              <span class="kbd">Espaço</span>
+              <span class="kbd">S</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card-controls">
+        <button class="ctrl-btn" onclick="navigate(-1)">← Anterior</button>
+        <button class="ctrl-btn ctrl-btn-primary" onclick="navigate(1)">Próxima →</button>
+      </div>
+
+      <div class="mini-grid-section">
+        <div class="mgs-label">Navegação rápida</div>
+        <div class="mini-grid" id="mini-grid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── ALPHABET GRID PANEL ─── -->
+  <div class="panel" id="panel-grid">
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:900;font-style:italic;margin-bottom:0.5rem;">Кириллица</h2>
+      <p style="font-size:0.72rem;color:var(--muted);letter-spacing:0.06em;">Clique em qualquer letra para estudar no flashcard</p>
+    </div>
+
+    <div>
+      <div class="grid-section-title">Vogais (10)</div>
+      <div class="alpha-grid" id="alpha-vogal"></div>
+    </div>
+    <div>
+      <div class="grid-section-title">Consoantes (21)</div>
+      <div class="alpha-grid" id="alpha-consoante"></div>
+    </div>
+    <div>
+      <div class="grid-section-title">Semivogal & Sinais (2)</div>
+      <div class="alpha-grid" id="alpha-sinal"></div>
+    </div>
+  </div>
+
+  <!-- ─── QUIZ PANEL ─── -->
+  <div class="panel" id="panel-quiz">
+    <div class="quiz-header">
+      <div class="quiz-title">Quiz de Reconhecimento</div>
+      <div class="quiz-sub" id="quiz-sub">Identifique a pronúncia correta da letra</div>
+    </div>
+
+    <div class="quiz-progress">
+      <div class="progress-meta">
+        <span id="quiz-prog-label" style="font-family:var(--font-mono);font-size:0.6rem;color:var(--muted)">0 / 10</span>
+        <span id="quiz-prog-pct"   style="font-family:var(--font-mono);font-size:0.6rem;color:var(--muted)">0%</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="quiz-prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quiz-card">
+      <div class="quiz-question">
+        <div class="quiz-q-label">Qual é a pronúncia?</div>
+        <div class="quiz-letter" id="quiz-letter">А</div>
+      </div>
+      <div class="quiz-options" id="quiz-opts"></div>
+      <div class="quiz-result" id="quiz-result"></div>
+      <button class="quiz-next-btn" id="quiz-next" onclick="nextQuizQ()">Próxima →</button>
+    </div>
+
+    <div class="quiz-done-card" id="quiz-done">
+      <div class="done-score" id="done-score">10/10</div>
+      <div class="done-label">Pontuação</div>
+      <div class="done-title" id="done-title">Excelente!</div>
+      <div class="done-sub" id="done-sub">Você acertou todas as questões. Continue praticando para reforçar a memória.</div>
+      <button class="quiz-next-btn visible" onclick="startQuiz()" style="margin-top:0.5rem">Jogar novamente ↺</button>
+    </div>
+  </div>
+
+  <!-- ─── STATS PANEL ─── -->
+  <div class="panel" id="panel-stats">
+    <div>
+      <div class="stats-page-title">Seu progresso</div>
+      <div style="font-size:0.7rem;color:var(--muted);margin-top:0.3rem;">Sessão atual · dados salvos localmente</div>
+    </div>
+
+    <div class="stats-cards">
+      <div class="stats-card">
+        <div class="icon">👁</div>
+        <div class="val" id="st-seen">0</div>
+        <div class="lbl">Letras vistas</div>
+      </div>
+      <div class="stats-card">
+        <div class="icon">✅</div>
+        <div class="val" id="st-quiz">0</div>
+        <div class="lbl">Quiz correto</div>
+      </div>
+      <div class="stats-card">
+        <div class="icon">🔥</div>
+        <div class="val" id="st-streak">0</div>
+        <div class="lbl">Sequência</div>
+      </div>
+      <div class="stats-card">
+        <div class="icon">🎯</div>
+        <div class="val" id="st-acc">—</div>
+        <div class="lbl">Precisão total</div>
+      </div>
+      <div class="stats-card">
+        <div class="icon">⭐</div>
+        <div class="val" id="st-mastered">0</div>
+        <div class="lbl">Dominadas</div>
+      </div>
+      <div class="stats-card">
+        <div class="icon">🃏</div>
+        <div class="val" id="st-flips">0</div>
+        <div class="lbl">Cards virados</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="perf-section-title">Desempenho por letra (quiz)</div>
+      <div class="perf-bars" id="perf-bars">
+        <div style="font-size:0.7rem;color:var(--muted);">Faça o quiz para ver seu desempenho por letra.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const letters = [
+  {upper:'А',lower:'а',name:'а',           pron:'como <em>a</em> em "casa"',                       tag:'vogal',     speak:'а',
+   words:[{ru:'Арбуз',pt:'Arbuz',tr:'melancia'},{ru:'Аптека',pt:'Apteka',tr:'farmácia'},{ru:'Август',pt:'Avgust',tr:'agosto'}]},
+
+  {upper:'Б',lower:'б',name:'бэ',          pron:'como <em>b</em> em "bola"',                       tag:'consoante', speak:'бэ',
+   words:[{ru:'Банан',pt:'Banan',tr:'banana'},{ru:'Библиотека',pt:'Biblioteka',tr:'biblioteca'},{ru:'Брат',pt:'Brat',tr:'irmão'}]},
+
+  {upper:'В',lower:'в',name:'вэ',          pron:'como <em>v</em> em "vida"',                       tag:'consoante', speak:'вэ',
+   words:[{ru:'Вода',pt:'Voda',tr:'água'},{ru:'Ветер',pt:'Veter',tr:'vento'},{ru:'Время',pt:'Vremia',tr:'tempo'}]},
+
+  {upper:'Г',lower:'г',name:'гэ',          pron:'como <em>g</em> em "gato"',                       tag:'consoante', speak:'гэ',
+   words:[{ru:'Город',pt:'Gorod',tr:'cidade'},{ru:'Гора',pt:'Gora',tr:'montanha'},{ru:'Глаз',pt:'Glaz',tr:'olho'}]},
+
+  {upper:'Д',lower:'д',name:'дэ',          pron:'como <em>d</em> em "dado"',                       tag:'consoante', speak:'дэ',
+   words:[{ru:'Дом',pt:'Dom',tr:'casa'},{ru:'Дерево',pt:'Derevo',tr:'árvore'},{ru:'Дружба',pt:'Druzhba',tr:'amizade'}]},
+
+  {upper:'Е',lower:'е',name:'е',           pron:'como <em>ie</em> em "ielo"',                      tag:'vogal',     speak:'е',
+   words:[{ru:'Еда',pt:'Ieda',tr:'comida'},{ru:'Европа',pt:'Ievrópa',tr:'Europa'},{ru:'Елена',pt:'Ielena',tr:'nome: Elena'}]},
+
+  {upper:'Ё',lower:'ё',name:'ё',           pron:'como <em>io</em> em "iogurte"',                   tag:'vogal',     speak:'ё',
+   words:[{ru:'Ёж',pt:'Iozh',tr:'ouriço'},{ru:'Ёлка',pt:'Iólka',tr:'árvore de Natal'},{ru:'Мёд',pt:'Miod',tr:'mel'}]},
+
+  {upper:'Ж',lower:'ж',name:'жэ',          pron:'"j" francês — <em>zh</em> suave',                 tag:'consoante', speak:'жэ',
+   words:[{ru:'Журнал',pt:'Zhurnal',tr:'revista'},{ru:'Жизнь',pt:'Zhizn\'',tr:'vida'},{ru:'Жара',pt:'Zhara',tr:'calor'}]},
+
+  {upper:'З',lower:'з',name:'зэ',          pron:'como <em>z</em> em "zero"',                       tag:'consoante', speak:'зэ',
+   words:[{ru:'Земля',pt:'Zemliá',tr:'terra'},{ru:'Зима',pt:'Zimá',tr:'inverno'},{ru:'Звезда',pt:'Zvezda',tr:'estrela'}]},
+
+  {upper:'И',lower:'и',name:'и',           pron:'como <em>i</em> em "vida"',                       tag:'vogal',     speak:'и',
+   words:[{ru:'Имя',pt:'Ímia',tr:'nome'},{ru:'Игра',pt:'Igrá',tr:'jogo'},{ru:'Искусство',pt:'Iskústvo',tr:'arte'}]},
+
+  {upper:'Й',lower:'й',name:'й краткое',   pron:'<em>i</em> breve — semivogal',                   tag:'semivogal', speak:'й краткое',
+   words:[{ru:'Йогурт',pt:'Iógurt',tr:'iogurte'},{ru:'Чай',pt:'Tchai',tr:'chá'},{ru:'Май',pt:'Mai',tr:'maio'}]},
+
+  {upper:'К',lower:'к',name:'ка',          pron:'como <em>k</em> em "kilo"',                       tag:'consoante', speak:'ка',
+   words:[{ru:'Кот',pt:'Kot',tr:'gato'},{ru:'Книга',pt:'Kniga',tr:'livro'},{ru:'Кофе',pt:'Kófe',tr:'café'}]},
+
+  {upper:'Л',lower:'л',name:'эл',          pron:'como <em>l</em> em "lua"',                        tag:'consoante', speak:'эл',
+   words:[{ru:'Луна',pt:'Luná',tr:'lua'},{ru:'Лес',pt:'Lies',tr:'floresta'},{ru:'Любовь',pt:'Liubóv\'',tr:'amor'}]},
+
+  {upper:'М',lower:'м',name:'эм',          pron:'como <em>m</em> em "mapa"',                       tag:'consoante', speak:'эм',
+   words:[{ru:'Мама',pt:'Máma',tr:'mãe'},{ru:'Море',pt:'Mórie',tr:'mar'},{ru:'Музыка',pt:'Múzika',tr:'música'}]},
+
+  {upper:'Н',lower:'н',name:'эн',          pron:'como <em>n</em> em "nota"',                       tag:'consoante', speak:'эн',
+   words:[{ru:'Небо',pt:'Niébo',tr:'céu'},{ru:'Нос',pt:'Nos',tr:'nariz'},{ru:'Ночь',pt:'Noch\'',tr:'noite'}]},
+
+  {upper:'О',lower:'о',name:'о',           pron:'como <em>o</em> em "bola"',                       tag:'vogal',     speak:'о',
+   words:[{ru:'Огонь',pt:'Ogón\'',tr:'fogo'},{ru:'Осень',pt:'Ósien\'',tr:'outono'},{ru:'Озеро',pt:'Ózero',tr:'lago'}]},
+
+  {upper:'П',lower:'п',name:'пэ',          pron:'como <em>p</em> em "pato"',                       tag:'consoante', speak:'пэ',
+   words:[{ru:'Папа',pt:'Pápa',tr:'pai'},{ru:'Поезд',pt:'Póiezd',tr:'trem'},{ru:'Природа',pt:'Priróda',tr:'natureza'}]},
+
+  {upper:'Р',lower:'р',name:'эр',          pron:'<em>r</em> vibrante, tipo italiano',              tag:'consoante', speak:'эр',
+   words:[{ru:'Рыба',pt:'Ríba',tr:'peixe'},{ru:'Река',pt:'Rieká',tr:'rio'},{ru:'Россия',pt:'Rossia',tr:'Rússia'}]},
+
+  {upper:'С',lower:'с',name:'эс',          pron:'como <em>s</em> em "sapo"',                       tag:'consoante', speak:'эс',
+   words:[{ru:'Солнце',pt:'Sóntsie',tr:'sol'},{ru:'Сестра',pt:'Siestrá',tr:'irmã'},{ru:'Слово',pt:'Slóvo',tr:'palavra'}]},
+
+  {upper:'Т',lower:'т',name:'тэ',          pron:'como <em>t</em> em "tatu"',                       tag:'consoante', speak:'тэ',
+   words:[{ru:'Тигр',pt:'Tigr',tr:'tigre'},{ru:'Театр',pt:'Tieatr',tr:'teatro'},{ru:'Тело',pt:'Tiélo',tr:'corpo'}]},
+
+  {upper:'У',lower:'у',name:'у',           pron:'como <em>u</em> em "uva"',                        tag:'vogal',     speak:'у',
+   words:[{ru:'Утро',pt:'Útro',tr:'manhã'},{ru:'Улица',pt:'Úlitsa',tr:'rua'},{ru:'Урок',pt:'Urók',tr:'aula / lição'}]},
+
+  {upper:'Ф',lower:'ф',name:'эф',          pron:'como <em>f</em> em "faca"',                       tag:'consoante', speak:'эф',
+   words:[{ru:'Фото',pt:'Fóto',tr:'foto'},{ru:'Футбол',pt:'Futból',tr:'futebol'},{ru:'Фрукт',pt:'Frukt',tr:'fruta'}]},
+
+  {upper:'Х',lower:'х',name:'ха',          pron:'como <em>rr</em> em "carro" (velar)',              tag:'consoante', speak:'ха',
+   words:[{ru:'Хлеб',pt:'Khlieb',tr:'pão'},{ru:'Холод',pt:'Khólod',tr:'frio'},{ru:'Хорошо',pt:'Khorosho',tr:'bem / ok'}]},
+
+  {upper:'Ц',lower:'ц',name:'цэ',          pron:'como <em>ts</em> em "tsunami"',                   tag:'consoante', speak:'цэ',
+   words:[{ru:'Цвет',pt:'Tsviet',tr:'cor / flor'},{ru:'Цирк',pt:'Tsirk',tr:'circo'},{ru:'Царь',pt:'Tsar\'',tr:'czar / rei'}]},
+
+  {upper:'Ч',lower:'ч',name:'чэ',          pron:'como <em>tch</em> em "tchau"',                    tag:'consoante', speak:'чэ',
+   words:[{ru:'Чай',pt:'Tchai',tr:'chá'},{ru:'Человек',pt:'Tcheloviék',tr:'pessoa'},{ru:'Час',pt:'Tchas',tr:'hora'}]},
+
+  {upper:'Ш',lower:'ш',name:'ша',          pron:'como <em>ch</em> em "chuva"',                     tag:'consoante', speak:'ша',
+   words:[{ru:'Школа',pt:'Shkóla',tr:'escola'},{ru:'Шапка',pt:'Shápka',tr:'gorro'},{ru:'Шар',pt:'Shar',tr:'bola / esfera'}]},
+
+  {upper:'Щ',lower:'щ',name:'ща',          pron:'"ch" longo e suave — <em>sch</em>',               tag:'consoante', speak:'ща',
+   words:[{ru:'Щука',pt:'Schúka',tr:'lúcio (peixe)'},{ru:'Борщ',pt:'Borsch',tr:'sopa de beterraba'},{ru:'Щека',pt:'Schieká',tr:'bochecha'}]},
+
+  {upper:'Ъ',lower:'ъ',name:'твёрдый знак',pron:'sinal duro — sem som próprio',                   tag:'sinal',     speak:'твёрдый знак',special:true,
+   words:[{ru:'Объект',pt:'Ob\'iékt',tr:'objeto'},{ru:'Съезд',pt:'S\'iezd',tr:'congresso / descida'},{ru:'Подъезд',pt:'Pod\'iezd',tr:'entrada / portal'}]},
+
+  {upper:'Ы',lower:'ы',name:'ы',           pron:'"i" pronunciado no fundo da boca',                tag:'vogal',     speak:'ы',
+   words:[{ru:'Рыба',pt:'Ríba',tr:'peixe'},{ru:'Сыр',pt:'Syr',tr:'queijo'},{ru:'Дым',pt:'Dym',tr:'fumaça'}]},
+
+  {upper:'Ь',lower:'ь',name:'мягкий знак', pron:'sinal suave — amolece a consoante',               tag:'sinal',     speak:'мягкий знак',special:true,
+   words:[{ru:'Соль',pt:'Sol\'',tr:'sal'},{ru:'Мать',pt:'Mat\'',tr:'mãe'},{ru:'Огонь',pt:'Ogón\'',tr:'fogo'}]},
+
+  {upper:'Э',lower:'э',name:'э',           pron:'como <em>e</em> aberto em "era"',                 tag:'vogal',     speak:'э',
+   words:[{ru:'Это',pt:'Éto',tr:'isso / este'},{ru:'Эхо',pt:'Ékho',tr:'eco'},{ru:'Эпоха',pt:'Épokha',tr:'época'}]},
+
+  {upper:'Ю',lower:'ю',name:'ю',           pron:'como <em>iu</em> em "iugoslavo"',                 tag:'vogal',     speak:'ю',
+   words:[{ru:'Юг',pt:'Iug',tr:'sul'},{ru:'Юмор',pt:'Iúmor',tr:'humor'},{ru:'Юность',pt:'Iúnost\'',tr:'juventude'}]},
+
+  {upper:'Я',lower:'я',name:'я',           pron:'como <em>ia</em> em "iate"',                      tag:'vogal',     speak:'я',
+   words:[{ru:'Яблоко',pt:'Iábloko',tr:'maçã'},{ru:'Язык',pt:'Iazyk',tr:'língua / idioma'},{ru:'Ясно',pt:'Iásno',tr:'claro / ensolarado'}]},
+];
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let order = letters.map((_,i)=>i);
+let current = 0;
+let flipped = false;
+let mode = 'seq';
+let activeGroup = 'todos';
+let seen = new Set([0]);
+let flipsTotal = 0;
+
+// quiz state
+let quizQ = [], quizIdx = 0, quizCorrect = 0, quizAnswered = false;
+const QUIZ_LEN = 10;
+
+// per-letter stats: {correct, total}
+let letterStats = {};
+
+// streak
+let streak = 0;
+let quizTotalCorrect = 0;
+let quizTotalAnswered = 0;
+
+// autoflip
+let autoflipTimer = null;
+let autoflipActive = false;
+
+// ══════════════════════════════════════════════
+// SPEECH
+// ══════════════════════════════════════════════
+let ruVoice = null;
+let voiceReady = false;
+
+function initVoices() {
+  const voices = speechSynthesis.getVoices();
+  ruVoice = voices.find(v => v.lang.startsWith('ru')) || null;
+  const dot = document.getElementById('voice-dot');
+  const lbl = document.getElementById('voice-label');
+  if (ruVoice) {
+    dot.classList.add('ok');
+    lbl.textContent = ruVoice.name.slice(0,28);
+    voiceReady = true;
+  } else if (voices.length) {
+    dot.classList.add('err');
+    lbl.textContent = 'Sem voz russa — padrão';
+    voiceReady = true;
+  } else {
+    lbl.textContent = 'Síntese indisponível';
+  }
+}
+
+if (typeof speechSynthesis !== 'undefined') {
+  speechSynthesis.onvoiceschanged = initVoices;
+  initVoices();
+} else {
+  document.getElementById('voice-dot').classList.add('err');
+  document.getElementById('voice-label').textContent = 'Navegador sem suporte';
+}
+
+function speakText(text, btnId) {
+  if (!voiceReady) return;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ru-RU';
+  if (ruVoice) utter.voice = ruVoice;
+  utter.rate = 0.75;
+  utter.pitch = 1;
+  document.querySelectorAll('.playing').forEach(el => el.classList.remove('playing'));
+  if (btnId) {
+    const btn = document.getElementById(btnId);
+    if (btn) {
+      btn.classList.add('playing');
+      utter.onend  = () => btn.classList.remove('playing');
+      utter.onerror= () => btn.classList.remove('playing');
+    }
+  }
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utter);
+}
+
+function currentLetter() { return letters[order[current]]; }
+function speakCurrent()  { speakText(currentLetter().speak, 'sound-btn'); }
+
+// ══════════════════════════════════════════════
+// NAVIGATION / PANELS
+// ══════════════════════════════════════════════
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('nav-'+id).classList.add('active');
+  if (id === 'stats') renderStats();
+  if (id === 'grid') renderAlphaGrid();
+  if (id === 'quiz' && quizQ.length === 0) startQuiz();
+}
+
+function filterGroup(g) {
+  activeGroup = g;
+  document.querySelectorAll('.group-chip').forEach(c => c.classList.toggle('active', c.dataset.group === g));
+  const filtered = letters.map((_,i)=>i).filter(i => g === 'todos' || letters[i].tag === g || (g === 'sinal' && (letters[i].tag === 'sinal' || letters[i].tag === 'semivogal')));
+  order = mode === 'rand' ? shuffle([...filtered]) : filtered;
+  current = 0;
+  seen = new Set([order[0]]);
+  flipped = false;
+  resetCard();
+  render();
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('mpill-seq').classList.toggle('active', m==='seq');
+  document.getElementById('mpill-rand').classList.toggle('active', m==='rand');
+  const filtered = letters.map((_,i)=>i).filter(i => activeGroup === 'todos' || letters[i].tag === activeGroup || (activeGroup === 'sinal' && (letters[i].tag === 'sinal' || letters[i].tag === 'semivogal')));
+  order = m === 'rand' ? shuffle([...filtered]) : filtered;
+  current = 0;
+  seen = new Set([order[0]]);
+  flipped = false;
+  resetCard();
+  render();
+}
+
+function shuffle(a) {
+  for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function resetCard() {
+  speechSynthesis.cancel && speechSynthesis.cancel();
+  document.querySelectorAll('.playing').forEach(el=>el.classList.remove('playing'));
+  document.getElementById('card').classList.remove('flipped');
+}
+
+function flipCard() {
+  flipped = !flipped;
+  document.getElementById('card').classList.toggle('flipped', flipped);
+  if (flipped) {
+    flipsTotal++;
+    setTimeout(speakCurrent, 300);
+  } else {
+    speechSynthesis.cancel && speechSynthesis.cancel();
+    document.querySelectorAll('.playing').forEach(el=>el.classList.remove('playing'));
+  }
+  updateSidebarStats();
+}
+
+function navigate(dir) {
+  speechSynthesis.cancel && speechSynthesis.cancel();
+  document.querySelectorAll('.playing').forEach(el=>el.classList.remove('playing'));
+  current = (current+dir+order.length)%order.length;
+  seen.add(order[current]);
+  flipped = false;
+  const card = document.getElementById('card');
+  card.classList.remove('flipped');
+  const scene = document.getElementById('scene');
+  scene.classList.remove('nav-right','nav-left');
+  void scene.offsetWidth;
+  scene.classList.add(dir>0?'nav-right':'nav-left');
+  render();
+  updateSidebarStats();
+}
+
+function goTo(idx) {
+  speechSynthesis.cancel && speechSynthesis.cancel();
+  document.querySelectorAll('.playing').forEach(el=>el.classList.remove('playing'));
+  current = idx;
+  seen.add(order[current]);
+  flipped = false;
+  document.getElementById('card').classList.remove('flipped');
+  render();
+  showPanel('flash');
+  updateSidebarStats();
+}
+
+// ══════════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════════
+function render() {
+  const l = currentLetter();
+  const num = String(current+1).padStart(2,'0')+' / '+String(order.length).padStart(2,'0');
+  document.getElementById('card-num').textContent = num;
+  document.getElementById('card-num-back').textContent = num;
+  document.getElementById('front-upper').textContent = l.upper;
+  document.getElementById('front-lower').textContent = l.lower;
+  document.getElementById('back-letter').textContent = l.upper+' '+l.lower;
+  document.getElementById('back-name').textContent = 'Nome: '+l.name;
+  document.getElementById('back-pron').innerHTML = l.pron;
+
+  // tags
+  const tagClass = 'letter-tag tag-'+(l.tag==='semivogal'?'semivogal':l.tag==='sinal'?'sinal':l.tag);
+  const frontTag = document.getElementById('front-tag');
+  frontTag.className = tagClass;
+  frontTag.textContent = l.tag;
+  const backTag = document.getElementById('back-tag-el');
+  backTag.className = tagClass;
+  backTag.textContent = l.tag;
+
+  // examples
+  const ex = document.getElementById('examples');
+  ex.innerHTML = '';
+  l.words.forEach((w,i) => {
+    const id='wbtn-'+i;
+    const row=document.createElement('div');
+    row.className='word-row';
+    row.innerHTML=`
+      <div class="word-ru">${w.ru}</div>
+      <div class="word-info">
+        <div class="word-pt">${w.pt}</div>
+        <div class="word-tr">${w.tr}</div>
+      </div>
+      <button class="word-snd" id="${id}" title="Ouvir"
+        onclick="event.stopPropagation();speakText('${w.ru}','${id}')">🔊</button>
+    `;
+    ex.appendChild(row);
+  });
+
+  // progress
+  const pct = Math.round((current+1)/order.length*100);
+  document.getElementById('prog-label').textContent = (current+1)+' / '+order.length;
+  document.getElementById('prog-pct').textContent   = pct+'%';
+  document.getElementById('prog-fill').style.width  = pct+'%';
+
+  renderMiniGrid();
+}
+
+function renderMiniGrid() {
+  const grid = document.getElementById('mini-grid');
+  grid.innerHTML = '';
+  order.forEach((li,pos) => {
+    const cell = document.createElement('div');
+    const mastered = isMastered(li);
+    cell.className = 'mini-cell'
+      + (pos===current ? ' mc-current' : '')
+      + (seen.has(li) && pos!==current ? ' mc-seen' : '')
+      + (mastered ? ' mc-mastered' : '');
+    cell.textContent = letters[li].upper;
+    cell.title = letters[li].upper+' — '+letters[li].name;
+    cell.onclick = () => goTo(pos);
+    grid.appendChild(cell);
+  });
+}
+
+function renderAlphaGrid() {
+  ['vogal','consoante','sinal'].forEach(group => {
+    const el = document.getElementById('alpha-'+group);
+    el.innerHTML = '';
+    const src = group === 'sinal'
+      ? letters.filter(l => l.tag==='sinal'||l.tag==='semivogal')
+      : letters.filter(l => l.tag===group);
+    src.forEach(l => {
+      const idx = letters.indexOf(l);
+      const mastered = isMastered(idx);
+      const cell = document.createElement('div');
+      cell.className = 'alpha-cell'
+        + (seen.has(idx) ? ' seen-cell' : '')
+        + (mastered ? ' mastered-cell' : '')
+        + (order[current]===idx ? ' current-cell' : '');
+      cell.innerHTML = `
+        <div class="alpha-letter">${l.upper}</div>
+        <div class="alpha-name">${l.name}</div>
+        <div class="badge">✓</div>
+      `;
+      cell.onclick = () => { current = order.indexOf(idx) >= 0 ? order.indexOf(idx) : 0; goTo(order.indexOf(idx) >= 0 ? order.indexOf(idx) : 0); };
+      el.appendChild(cell);
+    });
+  });
+}
+
+// ══════════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════════
+function startQuiz() {
+  quizQ = [];
+  quizIdx = 0;
+  quizCorrect = 0;
+  quizAnswered = false;
+
+  // pick QUIZ_LEN random letters
+  const pool = shuffle([...letters.map((_,i)=>i)]).slice(0,QUIZ_LEN);
+  pool.forEach(li => {
+    // 3 wrong options
+    const wrong = shuffle(letters.map((_,i)=>i).filter(i=>i!==li)).slice(0,3);
+    const opts = shuffle([li,...wrong]);
+    quizQ.push({correct:li, opts});
+  });
+
+  document.getElementById('quiz-card').style.display = '';
+  document.getElementById('quiz-done').classList.remove('visible');
+  document.getElementById('quiz-result').textContent = '';
+  document.getElementById('quiz-next').classList.remove('visible');
+  renderQuizQ();
+}
+
+function renderQuizQ() {
+  if (quizIdx >= quizQ.length) { showQuizDone(); return; }
+  const q = quizQ[quizIdx];
+  quizAnswered = false;
+
+  document.getElementById('quiz-letter').textContent = letters[q.correct].upper;
+  document.getElementById('quiz-result').textContent = '';
+  document.getElementById('quiz-result').className = 'quiz-result';
+  document.getElementById('quiz-next').classList.remove('visible');
+
+  const prog = Math.round(quizIdx/quizQ.length*100);
+  document.getElementById('quiz-prog-label').textContent = quizIdx+' / '+quizQ.length;
+  document.getElementById('quiz-prog-pct').textContent = prog+'%';
+  document.getElementById('quiz-prog-fill').style.width = prog+'%';
+
+  const optsEl = document.getElementById('quiz-opts');
+  optsEl.innerHTML = '';
+  q.opts.forEach(li => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.innerHTML = `<span class="opt-letter">${letters[li].upper}</span>${letters[li].pron.replace(/<[^>]+>/g,'')}`;
+    btn.onclick = () => answerQuiz(li, q.correct);
+    optsEl.appendChild(btn);
+  });
+
+  // also offer audio clue
+  speakText(letters[q.correct].speak, null);
+}
+
+function answerQuiz(chosen, correct) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  // record stat
+  if (!letterStats[correct]) letterStats[correct] = {c:0,t:0};
+  letterStats[correct].t++;
+  quizTotalAnswered++;
+
+  const optsEl = document.getElementById('quiz-opts');
+  optsEl.querySelectorAll('.quiz-opt').forEach((btn,i) => {
+    btn.disabled = true;
+    const li = quizQ[quizIdx].opts[i];
+    if (li === correct) btn.classList.add('correct');
+    if (li === chosen && chosen !== correct) btn.classList.add('wrong');
+  });
+
+  const res = document.getElementById('quiz-result');
+  if (chosen === correct) {
+    quizCorrect++;
+    letterStats[correct].c++;
+    streak++;
+    quizTotalCorrect++;
+    res.textContent = '✓ Correto! — ' + letters[correct].name;
+    res.className = 'quiz-result correct';
+    speakText(letters[correct].speak, null);
+  } else {
+    streak = 0;
+    res.textContent = '✗ Era ' + letters[correct].upper + ' — ' + letters[correct].name;
+    res.className = 'quiz-result wrong';
+  }
+
+  document.getElementById('quiz-next').classList.add('visible');
+  updateSidebarStats();
+}
+
+function nextQuizQ() {
+  quizIdx++;
+  renderQuizQ();
+}
+
+function showQuizDone() {
+  document.getElementById('quiz-card').style.display = 'none';
+  const done = document.getElementById('quiz-done');
+  done.classList.add('visible');
+  document.getElementById('done-score').textContent = quizCorrect+'/'+quizQ.length;
+
+  const pct = Math.round(quizCorrect/quizQ.length*100);
+  let title, sub;
+  if (pct===100)      { title='Perfeito! 🏆';       sub='Você acertou tudo! Memória exemplar.'; }
+  else if (pct>=80)   { title='Excelente! 🌟';       sub='Ótimo desempenho. Quase perfeito.'; }
+  else if (pct>=60)   { title='Muito bem! 📚';        sub='Bom progresso. Continue praticando.'; }
+  else if (pct>=40)   { title='Continue assim! 💪';  sub='Pratique mais para fixar as letras.'; }
+  else                { title='Vamos treinar! 🔥';    sub='Use os flashcards para revisar antes do quiz.'; }
+
+  document.getElementById('done-title').textContent = title;
+  document.getElementById('done-sub').textContent   = sub;
+
+  const fp = document.getElementById('quiz-prog-fill');
+  fp.style.width = '100%';
+  document.getElementById('quiz-prog-label').textContent = quizQ.length+' / '+quizQ.length;
+  document.getElementById('quiz-prog-pct').textContent = '100%';
+
+  updateSidebarStats();
+}
+
+// ══════════════════════════════════════════════
+// STATS
+// ══════════════════════════════════════════════
+function isMastered(li) {
+  const s = letterStats[li];
+  return s && s.t >= 3 && (s.c/s.t) >= 0.7;
+}
+
+function updateSidebarStats() {
+  document.getElementById('sb-vistas').textContent = seen.size;
+  document.getElementById('sb-dom').textContent    = quizTotalCorrect;
+  document.getElementById('sb-streak').textContent = streak;
+  const acc = quizTotalAnswered > 0 ? Math.round(quizTotalCorrect/quizTotalAnswered*100)+'%' : '—';
+  document.getElementById('sb-acc').textContent = acc;
+}
+
+function renderStats() {
+  const mastered = letters.filter((_,i)=>isMastered(i)).length;
+  document.getElementById('st-seen').textContent  = seen.size;
+  document.getElementById('st-quiz').textContent  = quizTotalCorrect;
+  document.getElementById('st-streak').textContent= streak;
+  const acc = quizTotalAnswered>0 ? Math.round(quizTotalCorrect/quizTotalAnswered*100)+'%' : '—';
+  document.getElementById('st-acc').textContent   = acc;
+  document.getElementById('st-mastered').textContent = mastered;
+  document.getElementById('st-flips').textContent = flipsTotal;
+
+  // perf bars
+  const bars = document.getElementById('perf-bars');
+  const tracked = Object.entries(letterStats).sort((a,b)=>b[1].t-a[1].t);
+  if (tracked.length === 0) {
+    bars.innerHTML = '<div style="font-size:0.7rem;color:var(--muted);">Faça o quiz para ver seu desempenho por letra.</div>';
+    return;
+  }
+  bars.innerHTML = '';
+  tracked.forEach(([li,s]) => {
+    const l = letters[parseInt(li)];
+    const pct = Math.round(s.c/s.t*100);
+    const row = document.createElement('div');
+    row.className = 'perf-bar-row';
+    row.innerHTML = `
+      <div class="perf-bar-letter">${l.upper}</div>
+      <div class="perf-bar-track"><div class="perf-bar-fill" style="width:${pct}%"></div></div>
+      <div class="perf-bar-pct">${pct}%</div>
+    `;
+    bars.appendChild(row);
+  });
+}
+
+// ══════════════════════════════════════════════
+// AUTOFLIP
+// ══════════════════════════════════════════════
+function toggleAutoflip() {
+  autoflipActive = !autoflipActive;
+  const btn = document.getElementById('auto-btn');
+  if (autoflipActive) {
+    btn.style.borderColor = 'var(--gold)';
+    btn.style.color = 'var(--gold)';
+    btn.style.background = 'rgba(184,134,11,0.08)';
+    scheduleAutoflip();
+  } else {
+    btn.style.borderColor = '';
+    btn.style.color = '';
+    btn.style.background = '';
+    clearTimeout(autoflipTimer);
+  }
+}
+
+function scheduleAutoflip() {
+  if (!autoflipActive) return;
+  autoflipTimer = setTimeout(() => {
+    if (!flipped) { flipCard(); scheduleAutoflip(); }
+    else { navigate(1); scheduleAutoflip(); }
+  }, 3000);
+}
+
+// ══════════════════════════════════════════════
+// RESET
+// ══════════════════════════════════════════════
+function resetProgress() {
+  if (!confirm('Reiniciar todo o progresso?')) return;
+  letterStats = {};
+  seen = new Set([0]);
+  streak = 0;
+  quizTotalCorrect = 0;
+  quizTotalAnswered = 0;
+  flipsTotal = 0;
+  current = 0;
+  flipped = false;
+  resetCard();
+  render();
+  updateSidebarStats();
+}
+
+// ══════════════════════════════════════════════
+// KEYBOARD
+// ══════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+  if (e.key==='ArrowRight') navigate(1);
+  if (e.key==='ArrowLeft')  navigate(-1);
+  if (e.key===' ') { e.preventDefault(); flipCard(); }
+  if (e.key==='s'||e.key==='S') speakCurrent();
+  if (e.key==='f'||e.key==='F') showPanel('flash');
+  if (e.key==='g'||e.key==='G') { showPanel('grid'); renderAlphaGrid(); }
+  if (e.key==='q'||e.key==='Q') { showPanel('quiz'); if(quizQ.length===0) startQuiz(); }
+  if (e.key==='p'||e.key==='P') { showPanel('stats'); renderStats(); }
+});
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+render();
+</script>
+</body>
+</html>
