@@ -30,6 +30,308 @@
   --r: 16px;
 }
 
+/* ─── Login/Signup Modal Styles ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-container {
+  background: var(--paper);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  max-width: 420px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.2s;
+  z-index: 2;
+}
+
+.modal-close:hover {
+  color: var(--ink);
+}
+
+.modal-content {
+  padding: 2.5rem 2rem 2rem;
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+
+.modal-tab {
+  flex: 1;
+  padding: 0.75rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15);
+}
+
+.form-submit {
+  width: 100%;
+  padding: 0.875rem;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 0.5rem;
+}
+
+.form-submit:hover {
+  background: #1a1a25;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(10, 10, 15, 0.2);
+}
+
+.form-divider {
+  text-align: center;
+  margin: 1.25rem 0;
+  position: relative;
+}
+
+.form-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--border);
+}
+
+.form-divider span {
+  background: var(--paper);
+  padding: 0 1rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  position: relative;
+}
+
+.social-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+
+.social-btn:hover {
+  background: var(--border2);
+}
+
+/* ─── Subscription/Pricing Styles ─── */
+.pricing-section {
+  padding: 3rem 2rem;
+  background: var(--paper2);
+  border-top: 1px solid var(--border);
+}
+
+.pricing-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pricing-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.pricing-subtitle {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.pricing-card {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--card-shadow);
+  max-width: 380px;
+  margin: 0 auto;
+  text-align: center;
+  border: 2px solid var(--gold);
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-badge {
+  position: absolute;
+  top: 1rem;
+  right: -2rem;
+  background: var(--gold);
+  color: var(--paper);
+  padding: 0.25rem 2rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(45deg);
+}
+
+.pricing-amount {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+  margin: 1.5rem 0;
+}
+
+.pricing-amount sup {
+  font-size: 1.5rem;
+  vertical-align: super;
+}
+
+.pricing-period {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.pricing-features {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.pricing-features li {
+  padding: 0.5rem 0;
+  font-size: 0.85rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pricing-features li::before {
+  content: '✓';
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.pricing-btn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--gold);
+  color: var(--paper);
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pricing-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(184, 134, 11, 0.3);
+}
+
+.pricing-guarantee {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -1299,7 +1601,94 @@ body::after {
     </div>
   </div>
 
+  <!-- ─── PRICING / SUBSCRIPTION SECTION ─── -->
+  <div class="pricing-section" id="panel-pricing">
+    <div class="pricing-header">
+      <h2 class="pricing-title">Assinatura Premium</h2>
+      <p class="pricing-subtitle">Acesso completo a todos os recursos de aprendizado</p>
+    </div>
+    
+    <div class="pricing-card">
+      <div class="pricing-badge">Popular</div>
+      <div class="pricing-amount"><sup>R$</sup>19,99<mstyle mathsize="0.6em"></mstyle></div>
+      <div class="pricing-period">por mês</div>
+      
+      <ul class="pricing-features">
+        <li>Acesso ilimitado a todos os flashcards</li>
+        <li>Quiz personalizado com estatísticas avançadas</li>
+        <li>Áudio nativo de pronúncia russa</li>
+        <li>Sem anúncios</li>
+        <li>Suporte prioritário</li>
+      </ul>
+      
+      <button class="pricing-btn" onclick="openLoginModal()">Assinar Agora</button>
+      <p class="pricing-guarantee">Cancele quando quiser. Sem compromisso.</p>
+    </div>
+  </div>
+
 </main>
+</div>
+
+<!-- ─── LOGIN/SIGNUP MODAL ─── -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal-container">
+    <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+    
+    <div class="modal-content">
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tab-login" onclick="switchTab('login')">Login</button>
+        <button class="modal-tab" id="tab-signup" onclick="switchTab('signup')">Criar Conta</button>
+      </div>
+      
+      <!-- Login Form -->
+      <form id="form-login" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="login-email">E-mail</label>
+          <input type="email" id="login-email" class="form-input" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Senha</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="form-submit">Entrar</button>
+        
+        <div class="form-divider">
+          <span>ou continue com</span>
+        </div>
+        
+        <button type="button" class="social-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Google
+        </button>
+      </form>
+      
+      <!-- Signup Form -->
+      <form id="form-signup" style="display:none;" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label" for="signup-name">Nome completo</label>
+          <input type="text" id="signup-name" class="form-input" placeholder="Seu nome" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-email">E-mail</label>
+          <input type="email" id="signup-email" class="form-input" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-password">Senha</label>
+          <input type="password" id="signup-password" class="form-input" placeholder="••••••••" minlength="6" required>
+        </div>
+        <button type="submit" class="form-submit">Criar conta e assinar</button>
+        
+        <div class="form-divider">
+          <span>ou continue com</span>
+        </div>
+        
+        <button type="button" class="social-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Google
+        </button>
+      </form>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1905,6 +2294,79 @@ document.addEventListener('keydown', e => {
 // INIT
 // ══════════════════════════════════════════════
 render();
+
+// ══════════════════════════════════════════════
+// LOGIN / SIGNUP MODAL FUNCTIONS
+// ══════════════════════════════════════════════
+function openLoginModal() {
+  const modal = document.getElementById('login-modal');
+  modal.classList.add('active');
+  switchTab('login');
+}
+
+function closeLoginModal() {
+  const modal = document.getElementById('login-modal');
+  modal.classList.remove('active');
+}
+
+function switchTab(tab) {
+  const loginForm = document.getElementById('form-login');
+  const signupForm = document.getElementById('form-signup');
+  const loginTab = document.getElementById('tab-login');
+  const signupTab = document.getElementById('tab-signup');
+  
+  if (tab === 'login') {
+    loginForm.style.display = 'block';
+    signupForm.style.display = 'none';
+    loginTab.classList.add('active');
+    signupTab.classList.remove('active');
+  } else {
+    loginForm.style.display = 'none';
+    signupForm.style.display = 'block';
+    loginTab.classList.remove('active');
+    signupTab.classList.add('active');
+  }
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+  
+  // Simulate login - in production, this would call your backend API
+  console.log('Login attempt:', email);
+  alert('Login realizado com sucesso! Bem-vindo de volta.');
+  closeLoginModal();
+}
+
+function handleSignup(e) {
+  e.preventDefault();
+  const name = document.getElementById('signup-name').value;
+  const email = document.getElementById('signup-email').value;
+  const password = document.getElementById('signup-password').value;
+  
+  // Simulate signup - in production, this would call your backend API
+  console.log('Signup attempt:', name, email);
+  alert('Conta criada com sucesso! Você foi assinado ao plano Premium por R$19,99/mês.');
+  closeLoginModal();
+}
+
+// Close modal when clicking outside
+document.addEventListener('click', function(e) {
+  const modal = document.getElementById('login-modal');
+  const container = modal.querySelector('.modal-container');
+  
+  if (e.target === modal && !container.contains(e.target)) {
+    closeLoginModal();
+  }
+});
+
+// Close modal on Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeLoginModal();
+  }
+});
 </script>
 </body>
 </html>
