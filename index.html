@@ -1000,18 +1000,268 @@ body::after {
 .mini-cell.mc-seen    { color: var(--ink); border-color: var(--border); }
 .mini-cell.mc-mastered{ border-color: #4ade80; color: #166534; }
 
+/* ─── WORD FLASHCARD (vocab + pronouns panels) ─── */
+#panel-vocab, #panel-pronouns {
+  padding: 2.5rem;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+/* Category filter row */
+.wcat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 580px;
+}
+
+/* Word card scene — slightly shorter than letter scene */
+.wscene {
+  width: 100%;
+  max-width: 580px;
+  height: 380px;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.wcard-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.wcard-inner.flipped { transform: rotateY(180deg); }
+
+/* Front face — clean, centered word */
+.wface-front {
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  overflow: hidden;
+}
+.wface-front::before, .wface-front::after {
+  content: '';
+  position: absolute;
+  width: 40px; height: 40px;
+  border-color: var(--gold-pale);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.5;
+}
+.wface-front::before { top: 1rem; left: 1rem; border-top-width: 2px; border-left-width: 2px; border-radius: 4px 0 0 0; }
+.wface-front::after  { bottom: 1rem; right: 1rem; border-bottom-width: 2px; border-right-width: 2px; border-radius: 0 0 4px 0; }
+
+.wfront-num {
+  position: absolute; top: 1rem; left: 1.4rem;
+  font-family: var(--font-mono); font-size: 0.52rem;
+  color: var(--muted); letter-spacing: 0.15em;
+}
+
+.wfront-tag { position: absolute; top: 1rem; right: 1.2rem; }
+
+.wfront-word {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+  text-align: center;
+  user-select: none;
+}
+
+.wfront-pron {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.wfront-hint {
+  position: absolute; bottom: 1rem;
+  font-size: 0.52rem; letter-spacing: 0.15em;
+  color: var(--muted); opacity: 0.45;
+}
+
+/* Back face */
+.wface-back {
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid #222230;
+  box-shadow: var(--card-shadow);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 2rem;
+  overflow: hidden;
+}
+
+.wback-num {
+  position: absolute; top: 1rem; left: 1.4rem;
+  font-family: var(--font-mono); font-size: 0.52rem;
+  color: rgba(244,240,232,0.2); letter-spacing: 0.15em;
+}
+
+.wback-snd {
+  position: absolute; top: 0.85rem; right: 1.2rem;
+}
+
+/* Translation block */
+.wback-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.wback-ru {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.wback-pron-txt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(244,240,232,0.45);
+  letter-spacing: 0.06em;
+}
+
+.wback-meaning {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--paper);
+  margin-top: 0.2rem;
+}
+
+.wback-alt {
+  font-size: 0.72rem;
+  color: rgba(244,240,232,0.45);
+  margin-top: 0.1rem;
+  font-style: italic;
+}
+
+/* Notes block */
+.wback-note {
+  font-size: 0.72rem;
+  color: rgba(244,240,232,0.5);
+  line-height: 1.55;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  border-left: 2px solid var(--gold);
+  margin-bottom: 0.9rem;
+}
+
+/* Example sentence */
+.wback-ex-label {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244,240,232,0.28);
+  margin-bottom: 0.5rem;
+}
+
+.wback-ex {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.wex-ru {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--paper);
+  line-height: 1.3;
+}
+.wex-ru em { color: var(--gold-light); font-style: normal; font-weight: 700; }
+
+.wex-pt {
+  font-size: 0.65rem;
+  color: rgba(244,240,232,0.45);
+  font-style: italic;
+}
+
+/* Tag colours for word categories */
+.tag-lugar       { background:rgba(45,107,107,0.14);  color:#5eead4; border:1px solid rgba(94,234,212,0.25); }
+.tag-tempo       { background:rgba(99,102,241,0.12);  color:#a5b4fc; border:1px solid rgba(165,180,252,0.25); }
+.tag-quantidade  { background:rgba(245,158,11,0.12);  color:#fbbf24; border:1px solid rgba(251,191,36,0.25); }
+.tag-intensidade { background:rgba(239,68,68,0.1);    color:#fca5a5; border:1px solid rgba(252,165,165,0.2); }
+.tag-conector    { background:rgba(34,197,94,0.1);    color:#86efac; border:1px solid rgba(134,239,172,0.2); }
+.tag-enfase      { background:rgba(168,85,247,0.12);  color:#d8b4fe; border:1px solid rgba(216,180,254,0.2); }
+.tag-negacao     { background:rgba(239,68,68,0.14);   color:#f87171; border:1px solid rgba(248,113,113,0.25); }
+.tag-confirmacao { background:rgba(34,197,94,0.14);   color:#4ade80; border:1px solid rgba(74,222,128,0.25); }
+.tag-duvida      { background:rgba(251,191,36,0.12);  color:#fde68a; border:1px solid rgba(253,230,138,0.2); }
+.tag-preposicao  { background:rgba(244,114,182,0.12); color:#f9a8d4; border:1px solid rgba(249,168,212,0.2); }
+.tag-verbo       { background:rgba(14,165,233,0.12);  color:#7dd3fc; border:1px solid rgba(125,211,252,0.2); }
+.tag-pessoal     { background:rgba(184,134,11,0.12);  color:var(--gold-light); border:1px solid rgba(184,134,11,0.25); }
+.tag-possessivo  { background:rgba(45,107,107,0.14);  color:#5eead4; border:1px solid rgba(94,234,212,0.25); }
+.tag-demonstrativo{ background:rgba(99,102,241,0.12); color:#a5b4fc; border:1px solid rgba(165,180,252,0.25); }
+.tag-interrogativo{ background:rgba(245,158,11,0.12); color:#fbbf24; border:1px solid rgba(251,191,36,0.25); }
+.tag-indefinido  { background:rgba(239,68,68,0.1);    color:#fca5a5; border:1px solid rgba(252,165,165,0.2); }
+.tag-reflexivo   { background:rgba(168,85,247,0.12);  color:#d8b4fe; border:1px solid rgba(216,180,254,0.2); }
+
+/* Word mini-grid */
+.wmini-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 580px;
+  width: 100%;
+}
+.wmini-cell {
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.12s;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.wmini-cell:hover { border-color: var(--gold); color: var(--ink); }
+.wmini-cell.wmc-current { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.wmini-cell.wmc-seen    { color: var(--ink); }
+
 /* ─── Responsive ─── */
 @media (max-width: 768px) {
   #app { grid-template-columns: 1fr; }
   #sidebar { display: none; }
   #panel-flash, #panel-quiz, #panel-stats { padding: 1.5rem 1rem; }
-  #panel-grid { padding: 1.5rem 1rem; }
+  #panel-grid, #panel-vocab, #panel-pronouns { padding: 1.5rem 1rem; }
   #topbar { padding: 1rem; flex-wrap: wrap; gap: 0.5rem; }
   .l-upper { font-size: 6rem; }
   .l-lower { font-size: 4rem; }
   .scene { height: 380px; }
+  .wscene { height: 420px; }
   .mini-grid { grid-template-columns: repeat(8, 1fr); }
   .quiz-options { grid-template-columns: 1fr; }
+  .wfront-word { font-size: 3.5rem; }
 }
 
 /* ─── Slide in animation for card nav ─── */
@@ -1048,7 +1298,7 @@ body::after {
   <div class="brand">
     <div class="brand-label">Кириллица</div>
     <div class="brand-title">Alfabeto<br><em>Russo</em></div>
-    <div class="brand-sub">33 letras · audio nativo · quiz adaptativo</div>
+    <div class="brand-sub">alfabeto · vocabulário · pronomes · quiz</div>
   </div>
 
   <div class="nav-section">
@@ -1058,6 +1308,12 @@ body::after {
     </button>
     <button class="nav-btn" onclick="showPanel('grid')" id="nav-grid">
       <span class="icon">⌨️</span> Alfabeto
+    </button>
+    <button class="nav-btn" onclick="showPanel('vocab')" id="nav-vocab">
+      <span class="icon">📝</span> Vocabulário
+    </button>
+    <button class="nav-btn" onclick="showPanel('pronouns')" id="nav-pronouns">
+      <span class="icon">👤</span> Pronomes
     </button>
     <button class="nav-btn" onclick="showPanel('quiz')" id="nav-quiz">
       <span class="icon">🧠</span> Quiz
@@ -1215,6 +1471,128 @@ body::after {
     </div>
   </div>
 
+  <!-- ─── VOCABULÁRIO PANEL ─── -->
+  <div class="panel" id="panel-vocab">
+    <div style="width:100%;max-width:580px;">
+      <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:900;font-style:italic;margin-bottom:0.3rem;">Palavras Funcionais</h2>
+      <p style="font-size:0.7rem;color:var(--muted);">O "cimento" do russo — aprenda estas antes de qualquer substantivo</p>
+    </div>
+
+    <div class="progress-track" style="max-width:580px;">
+      <div class="progress-meta">
+        <span id="vprog-label" style="font-size:0.62rem">1 / —</span>
+        <span id="vprog-pct"   style="font-size:0.62rem">0%</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="vprog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="wcat-row" id="vcat-row"></div>
+
+    <div class="scene-wrap" style="max-width:580px;">
+      <div class="wscene" id="vscene" onclick="vflipCard()">
+        <div class="wcard-inner" id="vcard">
+          <div class="wface-front">
+            <div class="wfront-num" id="vcard-num">01 / —</div>
+            <div class="wfront-tag" id="vfront-tag-wrap"><span class="letter-tag" id="vfront-tag">—</span></div>
+            <div class="wfront-word" id="vfront-word">здесь</div>
+            <div class="wfront-pron" id="vfront-pron">zdes'</div>
+            <div class="wfront-hint">clique para revelar</div>
+          </div>
+          <div class="wface-back">
+            <div class="wback-num" id="vcard-num-back">01 / —</div>
+            <button class="snd-btn wback-snd" id="vsound-btn"
+              onclick="event.stopPropagation();vSpeakCurrent('vsound-btn')" title="Ouvir">🔊</button>
+            <div class="wback-main">
+              <div class="wback-ru" id="vback-ru">здесь</div>
+              <div class="wback-pron-txt" id="vback-pron">zdes'</div>
+              <div class="wback-meaning" id="vback-meaning">aqui</div>
+              <div class="wback-alt" id="vback-alt"></div>
+            </div>
+            <div class="wback-note" id="vback-note" style="display:none"></div>
+            <div class="wback-ex-label">Exemplo</div>
+            <div class="wback-ex" id="vback-ex">
+              <div class="wex-ru" id="vex-ru"></div>
+              <div class="wex-pt" id="vex-pt"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-controls">
+        <button class="ctrl-btn" onclick="vNavigate(-1)">← Anterior</button>
+        <button class="ctrl-btn ctrl-btn-primary" onclick="vNavigate(1)">Próxima →</button>
+      </div>
+
+      <div class="mini-grid-section" style="max-width:580px;">
+        <div class="mgs-label">Navegação rápida</div>
+        <div class="wmini-grid" id="vmini-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PRONOMES PANEL ─── -->
+  <div class="panel" id="panel-pronouns">
+    <div style="width:100%;max-width:580px;">
+      <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:900;font-style:italic;margin-bottom:0.3rem;">Pronomes</h2>
+      <p style="font-size:0.7rem;color:var(--muted);">Pessoais, possessivos, demonstrativos, interrogativos e mais</p>
+    </div>
+
+    <div class="progress-track" style="max-width:580px;">
+      <div class="progress-meta">
+        <span id="pprog-label" style="font-size:0.62rem">1 / —</span>
+        <span id="pprog-pct"   style="font-size:0.62rem">0%</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="pprog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="wcat-row" id="pcat-row"></div>
+
+    <div class="scene-wrap" style="max-width:580px;">
+      <div class="wscene" id="pscene" onclick="pflipCard()">
+        <div class="wcard-inner" id="pcard">
+          <div class="wface-front">
+            <div class="wfront-num" id="pcard-num">01 / —</div>
+            <div class="wfront-tag" id="pfront-tag-wrap"><span class="letter-tag" id="pfront-tag">—</span></div>
+            <div class="wfront-word" id="pfront-word">я</div>
+            <div class="wfront-pron" id="pfront-pron">ya</div>
+            <div class="wfront-hint">clique para revelar</div>
+          </div>
+          <div class="wface-back">
+            <div class="wback-num" id="pcard-num-back">01 / —</div>
+            <button class="snd-btn wback-snd" id="psound-btn"
+              onclick="event.stopPropagation();pSpeakCurrent('psound-btn')" title="Ouvir">🔊</button>
+            <div class="wback-main">
+              <div class="wback-ru" id="pback-ru">я</div>
+              <div class="wback-pron-txt" id="pback-pron">ya</div>
+              <div class="wback-meaning" id="pback-meaning">eu</div>
+              <div class="wback-alt" id="pback-alt"></div>
+            </div>
+            <div class="wback-note" id="pback-note" style="display:none"></div>
+            <div class="wback-ex-label">Exemplo</div>
+            <div class="wback-ex" id="pback-ex">
+              <div class="wex-ru" id="pex-ru"></div>
+              <div class="wex-pt" id="pex-pt"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-controls">
+        <button class="ctrl-btn" onclick="pNavigate(-1)">← Anterior</button>
+        <button class="ctrl-btn ctrl-btn-primary" onclick="pNavigate(1)">Próxima →</button>
+      </div>
+
+      <div class="mini-grid-section" style="max-width:580px;">
+        <div class="mgs-label">Navegação rápida</div>
+        <div class="wmini-grid" id="pmini-grid"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ─── QUIZ PANEL ─── -->
   <div class="panel" id="panel-quiz">
     <div class="quiz-header">
@@ -1308,7 +1686,7 @@ body::after {
 // ══════════════════════════════════════════════
 const letters = [
   {upper:'А',lower:'а',name:'а',           pron:'como <em>a</em> em "casa"',                       tag:'vogal',     speak:'а',
-   words:[{ru:'Алина ❤️',pt:'Alina',tr:'Alina querida'},{ru:'Аптека',pt:'Apteka',tr:'farmácia'},{ru:'Август',pt:'Avgust',tr:'agosto'}]},
+   words:[{ru:'Арбуз',pt:'Arbuz',tr:'melancia'},{ru:'Аптека',pt:'Apteka',tr:'farmácia'},{ru:'Август',pt:'Avgust',tr:'agosto'}]},
 
   {upper:'Б',lower:'б',name:'бэ',          pron:'como <em>b</em> em "bola"',                       tag:'consoante', speak:'бэ',
    words:[{ru:'Банан',pt:'Banan',tr:'banana'},{ru:'Библиотека',pt:'Biblioteka',tr:'biblioteca'},{ru:'Брат',pt:'Brat',tr:'irmão'}]},
@@ -1496,10 +1874,14 @@ function showPanel(id) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('panel-'+id).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('nav-'+id).classList.add('active');
+  const navEl = document.getElementById('nav-'+id);
+  if (navEl) navEl.classList.add('active');
   if (id === 'stats') renderStats();
   if (id === 'grid') renderAlphaGrid();
   if (id === 'quiz' && quizQ.length === 0) startQuiz();
+  // topbar chips só fazem sentido nos flashcards do alfabeto
+  const topbar = document.getElementById('topbar');
+  topbar.style.display = (id === 'flash') ? '' : 'none';
 }
 
 function filterGroup(g) {
@@ -1889,22 +2271,498 @@ function resetProgress() {
 // ══════════════════════════════════════════════
 // KEYBOARD
 // ══════════════════════════════════════════════
+// Detect active panel
+function activePanel() {
+  const p = document.querySelector('.panel.active');
+  return p ? p.id.replace('panel-','') : 'flash';
+}
+
 document.addEventListener('keydown', e => {
   if (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
-  if (e.key==='ArrowRight') navigate(1);
-  if (e.key==='ArrowLeft')  navigate(-1);
-  if (e.key===' ') { e.preventDefault(); flipCard(); }
-  if (e.key==='s'||e.key==='S') speakCurrent();
-  if (e.key==='f'||e.key==='F') showPanel('flash');
-  if (e.key==='g'||e.key==='G') { showPanel('grid'); renderAlphaGrid(); }
-  if (e.key==='q'||e.key==='Q') { showPanel('quiz'); if(quizQ.length===0) startQuiz(); }
-  if (e.key==='p'||e.key==='P') { showPanel('stats'); renderStats(); }
+  const ap = activePanel();
+
+  if (e.key==='ArrowRight') {
+    if (ap==='flash') navigate(1);
+    else if (ap==='vocab') vNavigate(1);
+    else if (ap==='pronouns') pNavigate(1);
+  }
+  if (e.key==='ArrowLeft') {
+    if (ap==='flash') navigate(-1);
+    else if (ap==='vocab') vNavigate(-1);
+    else if (ap==='pronouns') pNavigate(-1);
+  }
+  if (e.key===' ') {
+    e.preventDefault();
+    if (ap==='flash') flipCard();
+    else if (ap==='vocab') vflipCard();
+    else if (ap==='pronouns') pflipCard();
+  }
+  if (e.key==='s'||e.key==='S') {
+    if (ap==='flash') speakCurrent();
+    else if (ap==='vocab') vSpeakCurrent('vsound-btn');
+    else if (ap==='pronouns') pSpeakCurrent('psound-btn');
+  }
+  if (e.key==='1') showPanel('flash');
+  if (e.key==='2') { showPanel('grid'); renderAlphaGrid(); }
+  if (e.key==='3') showPanel('vocab');
+  if (e.key==='4') showPanel('pronouns');
+  if (e.key==='5') { showPanel('quiz'); if(quizQ.length===0) startQuiz(); }
+  if (e.key==='6') { showPanel('stats'); renderStats(); }
 });
+
+// ══════════════════════════════════════════════
+// VOCAB DATA — Palavras Funcionais
+// ══════════════════════════════════════════════
+const vocab = [
+  // LUGAR
+  {ru:'здесь',  pron:'zdes\'',   pt:'aqui',              alt:'',              cat:'lugar',       note:'Синоним: тут (tut) — mais coloquial',
+   ex:{ru:'Я <em>здесь</em>.', pt:'Eu estou <em>aqui</em>.'}},
+  {ru:'тут',    pron:'tut',      pt:'aqui',               alt:'(coloquial)',   cat:'lugar',       note:'Mais informal que здесь.',
+   ex:{ru:'Подожди <em>тут</em>.', pt:'Espere <em>aqui</em>.'}},
+  {ru:'там',    pron:'tam',      pt:'lá',                 alt:'',              cat:'lugar',       note:'Oposto de здесь.',
+   ex:{ru:'Он живёт <em>там</em>.', pt:'Ele mora <em>lá</em>.'}},
+  {ru:'везде',  pron:'vsyezdé',  pt:'em todo lugar',      alt:'em todo lado',  cat:'lugar',       note:'',
+   ex:{ru:'Музыка <em>везде</em>.', pt:'Música <em>em todo lugar</em>.'}},
+  {ru:'нигде',  pron:'nigdé',    pt:'em lugar nenhum',    alt:'em nenhum lugar',cat:'lugar',      note:'Usa negação dupla: Я <em>нигде</em> <em>не</em> видел.',
+   ex:{ru:'Я <em>нигде</em> не вижу его.', pt:'Não o vejo <em>em lugar nenhum</em>.'}},
+  {ru:'где',    pron:'gde',      pt:'onde',               alt:'',              cat:'lugar',       note:'Pergunta de localização estática.',
+   ex:{ru:'<em>Где</em> ты?', pt:'<em>Onde</em> você está?'}},
+  {ru:'куда',   pron:'kudá',     pt:'para onde',          alt:'',              cat:'lugar',       note:'Indica direção/movimento — diferente de где.',
+   ex:{ru:'<em>Куда</em> ты идёшь?', pt:'<em>Para onde</em> você vai?'}},
+  {ru:'откуда', pron:'atkúda',   pt:'de onde',            alt:'',              cat:'lugar',       note:'Indica origem do movimento.',
+   ex:{ru:'<em>Откуда</em> ты?', pt:'<em>De onde</em> você é?'}},
+  {ru:'рядом',  pron:'ryádam',   pt:'perto',              alt:'ao lado',       cat:'lugar',       note:'',
+   ex:{ru:'Магазин <em>рядом</em>.', pt:'A loja está <em>perto</em>.'}},
+  {ru:'далеко', pron:'dalekó',   pt:'longe',              alt:'',              cat:'lugar',       note:'Oposto de рядом.',
+   ex:{ru:'Москва <em>далеко</em>.', pt:'Moscou fica <em>longe</em>.'}},
+  {ru:'внутри', pron:'vnutrí',   pt:'dentro',             alt:'no interior',   cat:'lugar',       note:'',
+   ex:{ru:'Кот <em>внутри</em> дома.', pt:'O gato está <em>dentro</em> de casa.'}},
+  {ru:'снаружи',pron:'snarúzhi', pt:'fora',               alt:'do lado de fora',cat:'lugar',     note:'',
+   ex:{ru:'Дети играют <em>снаружи</em>.', pt:'As crianças brincam <em>lá fora</em>.'}},
+  {ru:'налево', pron:'naléva',   pt:'à esquerda',         alt:'',              cat:'lugar',       note:'',
+   ex:{ru:'Поверни <em>налево</em>.', pt:'Vire <em>à esquerda</em>.'}},
+  {ru:'направо',pron:'napráva',  pt:'à direita',          alt:'',              cat:'lugar',       note:'',
+   ex:{ru:'Банк <em>направо</em>.', pt:'O banco fica <em>à direita</em>.'}},
+
+  // TEMPO
+  {ru:'сейчас', pron:'seychás',  pt:'agora',              alt:'',              cat:'tempo',       note:'',
+   ex:{ru:'Я <em>сейчас</em> занят.', pt:'Estou ocupado <em>agora</em>.'}},
+  {ru:'потом',  pron:'patóm',    pt:'depois',             alt:'mais tarde',    cat:'tempo',       note:'',
+   ex:{ru:'Поговорим <em>потом</em>.', pt:'Conversamos <em>depois</em>.'}},
+  {ru:'раньше', pron:'ránsche',  pt:'antes',              alt:'anteriormente', cat:'tempo',       note:'',
+   ex:{ru:'<em>Раньше</em> я жил в Бразилии.', pt:'<em>Antes</em> eu morava no Brasil.'}},
+  {ru:'скоро',  pron:'skóra',    pt:'em breve',           alt:'logo',          cat:'tempo',       note:'',
+   ex:{ru:'Он <em>скоро</em> придёт.', pt:'Ele chegará <em>em breve</em>.'}},
+  {ru:'уже',    pron:'uzhé',     pt:'já',                 alt:'',              cat:'tempo',       note:'',
+   ex:{ru:'Я <em>уже</em> поел.', pt:'Eu <em>já</em> comi.'}},
+  {ru:'ещё',    pron:'yeschó',   pt:'ainda',              alt:'mais',          cat:'tempo',       note:'Também significa "mais": ещё один = mais um.',
+   ex:{ru:'Он <em>ещё</em> спит.', pt:'Ele <em>ainda</em> dorme.'}},
+  {ru:'всегда', pron:'vsyegdá',  pt:'sempre',             alt:'',              cat:'tempo',       note:'',
+   ex:{ru:'Я <em>всегда</em> пью кофе.', pt:'Eu <em>sempre</em> bebo café.'}},
+  {ru:'никогда',pron:'nikagdá',  pt:'nunca',              alt:'jamais',        cat:'tempo',       note:'Requer negação dupla: никогда + не.',
+   ex:{ru:'Я <em>никогда не</em> ел борщ.', pt:'Eu <em>nunca</em> comi borscht.'}},
+  {ru:'иногда', pron:'inagdá',   pt:'às vezes',           alt:'de vez em quando',cat:'tempo',    note:'',
+   ex:{ru:'<em>Иногда</em> я хожу в кино.', pt:'<em>Às vezes</em> vou ao cinema.'}},
+  {ru:'часто',  pron:'chásta',   pt:'frequentemente',     alt:'com frequência',cat:'tempo',       note:'',
+   ex:{ru:'Он <em>часто</em> звонит.', pt:'Ele liga <em>com frequência</em>.'}},
+  {ru:'вчера',  pron:'fchierá',  pt:'ontem',              alt:'',              cat:'tempo',       note:'',
+   ex:{ru:'<em>Вчера</em> был дождь.', pt:'<em>Ontem</em> choveu.'}},
+  {ru:'сегодня',pron:'sevodnia', pt:'hoje',               alt:'',              cat:'tempo',       note:'Pronuncia-se "sevodnya" — o г vira в.',
+   ex:{ru:'<em>Сегодня</em> хорошая погода.', pt:'<em>Hoje</em> o tempo está bom.'}},
+  {ru:'завтра', pron:'závtra',   pt:'amanhã',             alt:'',              cat:'tempo',       note:'',
+   ex:{ru:'<em>Завтра</em> у меня встреча.', pt:'<em>Amanhã</em> tenho uma reunião.'}},
+
+  // QUANTIDADE
+  {ru:'много',  pron:'mnóga',    pt:'muito / muitos',     alt:'bastante',      cat:'quantidade',  note:'',
+   ex:{ru:'У меня <em>много</em> работы.', pt:'Tenho <em>muito</em> trabalho.'}},
+  {ru:'мало',   pron:'mála',     pt:'pouco / poucos',     alt:'',              cat:'quantidade',  note:'Oposto de много.',
+   ex:{ru:'У нас <em>мало</em> времени.', pt:'Temos <em>pouco</em> tempo.'}},
+  {ru:'всё',    pron:'vsyo',     pt:'tudo',               alt:'',              cat:'quantidade',  note:'Neutro singular. Não confundir com все (todos — plural).',
+   ex:{ru:'<em>Всё</em> хорошо.', pt:'<em>Tudo</em> bem.'}},
+  {ru:'все',    pron:'vsye',     pt:'todos',              alt:'todo mundo',    cat:'quantidade',  note:'Plural de весь/вся/всё.',
+   ex:{ru:'<em>Все</em> пришли.', pt:'<em>Todos</em> chegaram.'}},
+  {ru:'несколько',pron:'niéskalka',pt:'alguns',           alt:'vários',        cat:'quantidade',  note:'Usado com o genitivo plural.',
+   ex:{ru:'<em>Несколько</em> слов.', pt:'<em>Algumas</em> palavras.'}},
+  {ru:'каждый', pron:'kázhdyi',  pt:'cada',               alt:'todo',          cat:'quantidade',  note:'Concorda em gênero: каждый/каждая/каждое.',
+   ex:{ru:'<em>Каждый</em> день я читаю.', pt:'<em>Todo</em> dia eu leio.'}},
+
+  // INTENSIDADE
+  {ru:'очень',  pron:'óchin\'',  pt:'muito',              alt:'bastante',      cat:'intensidade', note:'Modifica adjetivos e advérbios — não substantivos.',
+   ex:{ru:'Это <em>очень</em> вкусно!', pt:'Isso é <em>muito</em> gostoso!'}},
+  {ru:'слишком',pron:'slíshkam', pt:'demais',             alt:'excessivamente',cat:'intensidade', note:'Indica excesso negativo.',
+   ex:{ru:'Суп <em>слишком</em> горячий.', pt:'A sopa está quente <em>demais</em>.'}},
+  {ru:'совсем', pron:'savsiém',  pt:'completamente',      alt:'totalmente',    cat:'intensidade', note:'',
+   ex:{ru:'Я <em>совсем</em> не устал.', pt:'Não estou <em>nada</em> cansado.'}},
+  {ru:'почти',  pron:'pachti',   pt:'quase',              alt:'',              cat:'intensidade', note:'',
+   ex:{ru:'<em>Почти</em> готово!', pt:'<em>Quase</em> pronto!'}},
+  {ru:'немного',pron:'niemnóga', pt:'um pouco',           alt:'',              cat:'intensidade', note:'',
+   ex:{ru:'Говори <em>немного</em> медленнее.', pt:'Fale <em>um pouco</em> mais devagar.'}},
+
+  // CONECTORES
+  {ru:'и',      pron:'i',        pt:'e',                  alt:'',              cat:'conector',    note:'Conector aditivo mais básico do russo.',
+   ex:{ru:'Кофе <em>и</em> чай.', pt:'Café <em>e</em> chá.'}},
+  {ru:'но',     pron:'no',       pt:'mas',                alt:'porém',         cat:'conector',    note:'Adversativo. Diferente de а, que contrasta dois sujeitos.',
+   ex:{ru:'Хочу, <em>но</em> не могу.', pt:'Quero, <em>mas</em> não posso.'}},
+  {ru:'а',      pron:'a',        pt:'mas / e',            alt:'enquanto que',  cat:'conector',    note:'Contrasta dois elementos. "Я устал, а ты нет" = Eu estou cansado, mas você não.',
+   ex:{ru:'Я студент, <em>а</em> он врач.', pt:'Eu sou estudante <em>e</em> ele é médico.'}},
+  {ru:'или',    pron:'íli',      pt:'ou',                 alt:'',              cat:'conector',    note:'',
+   ex:{ru:'Чай <em>или</em> кофе?', pt:'Chá <em>ou</em> café?'}},
+  {ru:'потому что',pron:'patamú shto',pt:'porque',        alt:'',              cat:'conector',    note:'Conjunção causal. A parte "что" é átona.',
+   ex:{ru:'Я устал, <em>потому что</em> работал.', pt:'Estou cansado <em>porque</em> trabalhei.'}},
+  {ru:'если',   pron:'éssli',    pt:'se',                 alt:'caso',          cat:'conector',    note:'Conjunção condicional.',
+   ex:{ru:'<em>Если</em> хочешь, приходи.', pt:'<em>Se</em> quiser, venha.'}},
+  {ru:'когда',  pron:'kagdá',    pt:'quando',             alt:'',              cat:'conector',    note:'',
+   ex:{ru:'<em>Когда</em> ты придёшь?', pt:'<em>Quando</em> você vem?'}},
+  {ru:'чтобы',  pron:'shtóby',   pt:'para que',           alt:'a fim de',      cat:'conector',    note:'Segue verbo no infinitivo ou passado.',
+   ex:{ru:'Я учу русский, <em>чтобы</em> понять людей.', pt:'Estudo russo <em>para</em> entender as pessoas.'}},
+  {ru:'хотя',   pron:'khatiá',   pt:'embora',             alt:'ainda que',     cat:'conector',    note:'',
+   ex:{ru:'<em>Хотя</em> холодно, он не надел пальто.', pt:'<em>Embora</em> frio, ele não colocou casaco.'}},
+
+  // ÊNFASE
+  {ru:'только', pron:'tólka',    pt:'apenas',             alt:'somente',       cat:'enfase',      note:'',
+   ex:{ru:'Я <em>только</em> что пришёл.', pt:'Acabei <em>de</em> chegar.'}},
+  {ru:'даже',   pron:'dázhe',    pt:'até',                alt:'mesmo',         cat:'enfase',      note:'Reforça uma afirmação inesperada.',
+   ex:{ru:'<em>Даже</em> дети это знают.', pt:'<em>Até</em> as crianças sabem isso.'}},
+  {ru:'именно', pron:'ímenno',   pt:'exatamente',         alt:'precisamente',  cat:'enfase',      note:'',
+   ex:{ru:'<em>Именно</em> это я и имел в виду.', pt:'<em>Exatamente</em> isso que eu quis dizer.'}},
+  {ru:'просто', pron:'prósta',   pt:'simplesmente',       alt:'apenas',        cat:'enfase',      note:'',
+   ex:{ru:'Это <em>просто</em> красиво.', pt:'Isso é <em>simplesmente</em> lindo.'}},
+  {ru:'вот',    pron:'vot',      pt:'eis / aqui está',    alt:'olha',          cat:'enfase',      note:'Equivale ao "voilà" ou "eis" em português.',
+   ex:{ru:'<em>Вот</em> твой ключ.', pt:'<em>Aqui está</em> sua chave.'}},
+  {ru:'ведь',   pron:'ved\'',    pt:'afinal',             alt:'afinal de contas',cat:'enfase',   note:'Partícula que apela para o conhecimento compartilhado.',
+   ex:{ru:'Ты <em>ведь</em> знаешь это.', pt:'Você <em>sabe</em> disso, <em>afinal</em>.'}},
+
+  // NEGAÇÃO
+  {ru:'не',     pron:'nie',      pt:'não',                alt:'(partícula negativa)',cat:'negacao',note:'Precede o verbo. É átona (não tem acento).',
+   ex:{ru:'Я <em>не</em> знаю.', pt:'Eu <em>não</em> sei.'}},
+  {ru:'нет',    pron:'niet',     pt:'não',                alt:'não há',        cat:'negacao',    note:'Resposta negativa isolada, ou indica inexistência: Денег нет = não há dinheiro.',
+   ex:{ru:'— Хочешь? — <em>Нет</em>.', pt:'— Quer? — <em>Não</em>.'}},
+  {ru:'нельзя', pron:'niel\'ziá',pt:'não é permitido',   alt:'é proibido',    cat:'negacao',    note:'',
+   ex:{ru:'Здесь <em>нельзя</em> курить.', pt:'<em>Não é permitido</em> fumar aqui.'}},
+  {ru:'никто',  pron:'niktó',    pt:'ninguém',            alt:'',              cat:'negacao',    note:'Requer negação dupla: никто + не.',
+   ex:{ru:'<em>Никто</em> не пришёл.', pt:'<em>Ninguém</em> veio.'}},
+  {ru:'ничто',  pron:'nishtó',   pt:'nada',               alt:'',              cat:'negacao',    note:'Forma formal. Na fala: ничего (nada / de nada).',
+   ex:{ru:'<em>Ничто</em> не вечно.', pt:'<em>Nada</em> é eterno.'}},
+
+  // CONFIRMAÇÃO
+  {ru:'да',     pron:'da',       pt:'sim',                alt:'',              cat:'confirmacao', note:'',
+   ex:{ru:'— Ты студент? — <em>Да</em>.', pt:'— Você é estudante? — <em>Sim</em>.'}},
+  {ru:'конечно',pron:'kanéshna', pt:'claro',              alt:'com certeza',   cat:'confirmacao', note:'O ч se pronuncia "sh" nesta palavra.',
+   ex:{ru:'<em>Конечно</em>, я помогу!', pt:'<em>Claro</em> que vou ajudar!'}},
+  {ru:'хорошо', pron:'kharashó', pt:'certo / ok',         alt:'bem',           cat:'confirmacao', note:'Também é adjetivo/advérbio = "bem", "bom".',
+   ex:{ru:'<em>Хорошо</em>, договорились!', pt:'<em>Ok</em>, combinado!'}},
+  {ru:'точно',  pron:'tóchna',   pt:'exato',              alt:'certo',         cat:'confirmacao', note:'',
+   ex:{ru:'— В три часа? — <em>Точно</em>.', pt:'— Às três? — <em>Exato</em>.'}},
+
+  // DÚVIDA
+  {ru:'может быть',pron:'mozhet byt\'',pt:'talvez',       alt:'quem sabe',     cat:'duvida',     note:'',
+   ex:{ru:'<em>Может быть</em>, завтра.', pt:'<em>Talvez</em> amanhã.'}},
+  {ru:'наверное',pron:'navérnaye',pt:'provavelmente',     alt:'possivelmente', cat:'duvida',     note:'',
+   ex:{ru:'Он <em>наверное</em> устал.', pt:'Ele <em>provavelmente</em> está cansado.'}},
+  {ru:'возможно',pron:'vazmózhna',pt:'possivelmente',     alt:'',              cat:'duvida',     note:'',
+   ex:{ru:'<em>Возможно</em>, ты прав.', pt:'<em>Possivelmente</em> você tem razão.'}},
+
+  // PREPOSIÇÕES
+  {ru:'в',      pron:'v',        pt:'em / para dentro',  alt:'dentro de',     cat:'preposicao',  note:'+ acusativo = movimento (entrar). + prepositivo = localização (estar em).',
+   ex:{ru:'Я <em>в</em> Москве.', pt:'Estou <em>em</em> Moscou.'}},
+  {ru:'на',     pron:'na',       pt:'sobre / em',        alt:'em cima de',    cat:'preposicao',  note:'Usado com superfícies e alguns lugares (на работе, на улице).',
+   ex:{ru:'Книга <em>на</em> столе.', pt:'O livro está <em>sobre</em> a mesa.'}},
+  {ru:'с',      pron:'s',        pt:'com',               alt:'desde',         cat:'preposicao',  note:'+ instrumental = com alguém. + genitivo = desde/a partir de.',
+   ex:{ru:'Иди <em>со</em> мной.', pt:'Venha <em>comigo</em>.'}},
+  {ru:'из',     pron:'iz',       pt:'de / de dentro de', alt:'',              cat:'preposicao',  note:'Oposto de в (movimento). Sempre + genitivo.',
+   ex:{ru:'Я <em>из</em> Бразилии.', pt:'Sou <em>do</em> Brasil.'}},
+  {ru:'от',     pron:'at',       pt:'de / desde',        alt:'',              cat:'preposicao',  note:'Origem abstrata ou afastamento de pessoa. Diferente de из.',
+   ex:{ru:'Письмо <em>от</em> мамы.', pt:'Carta <em>da</em> mãe.'}},
+  {ru:'до',     pron:'do',       pt:'até',               alt:'antes de',      cat:'preposicao',  note:'Temporal ou espacial.',
+   ex:{ru:'Иди <em>до</em> угла.', pt:'Vá <em>até</em> a esquina.'}},
+  {ru:'без',    pron:'bies',     pt:'sem',               alt:'',              cat:'preposicao',  note:'Sempre + genitivo.',
+   ex:{ru:'Кофе <em>без</em> сахара.', pt:'Café <em>sem</em> açúcar.'}},
+  {ru:'для',    pron:'dlia',     pt:'para',              alt:'em favor de',   cat:'preposicao',  note:'Indica finalidade ou beneficiário. Sempre + genitivo.',
+   ex:{ru:'Это <em>для</em> тебя.', pt:'Isso é <em>para</em> você.'}},
+  {ru:'о',      pron:'a',        pt:'sobre',             alt:'acerca de',     cat:'preposicao',  note:'+ prepositivo. Vira "об" antes de vogal.',
+   ex:{ru:'Расскажи <em>о</em> себе.', pt:'Fale <em>sobre</em> você.'}},
+  {ru:'между',  pron:'mézhdu',   pt:'entre',             alt:'',              cat:'preposicao',  note:'+ instrumental.',
+   ex:{ru:'<em>Между</em> нами говоря…', pt:'<em>Entre</em> nós…'}},
+  {ru:'через',  pron:'chérez',   pt:'através de / em',  alt:'daqui a',       cat:'preposicao',  note:'Temporal: через час = em uma hora. Espacial: pelo meio de.',
+   ex:{ru:'Приду <em>через</em> час.', pt:'Venho <em>em</em> uma hora.'}},
+  {ru:'перед',  pron:'piéred',   pt:'diante de',         alt:'antes de',      cat:'preposicao',  note:'+ instrumental.',
+   ex:{ru:'Стой <em>перед</em> домом.', pt:'Fique <em>diante</em> da casa.'}},
+
+  // VERBOS ESSENCIAIS
+  {ru:'мочь',   pron:'moch\'',   pt:'poder',             alt:'ser capaz de',  cat:'verbo',       note:'Conjugação: я могу, ты можешь, он может.',
+   ex:{ru:'Я <em>могу</em> помочь.', pt:'Eu <em>posso</em> ajudar.'}},
+  {ru:'хотеть', pron:'khatiét\'',pt:'querer',            alt:'desejar',       cat:'verbo',       note:'Conjugação irregular: хочу / хочешь / хочет / хотим.',
+   ex:{ru:'Я <em>хочу</em> кофе.', pt:'Eu <em>quero</em> café.'}},
+  {ru:'знать',  pron:'znat\'',   pt:'saber',             alt:'conhecer',      cat:'verbo',       note:'Я знаю, ты знаешь…',
+   ex:{ru:'Я <em>знаю</em> русский.', pt:'Eu <em>sei</em> russo.'}},
+  {ru:'думать', pron:'dúmat\'',  pt:'pensar',            alt:'achar',         cat:'verbo',       note:'',
+   ex:{ru:'Что ты <em>думаешь</em>?', pt:'O que você <em>acha</em>?'}},
+  {ru:'понимать',pron:'panimat\'',pt:'entender',         alt:'compreender',   cat:'verbo',       note:'Perfectivo: понять (entender de vez).',
+   ex:{ru:'Я не <em>понимаю</em>.', pt:'Eu não <em>entendo</em>.'}},
+  {ru:'говорить',pron:'gavarit\'',pt:'falar',            alt:'dizer',         cat:'verbo',       note:'Perfectivo: сказать (dizer algo específico).',
+   ex:{ru:'Говори медленнее, пожалуйста.', pt:'Fale mais devagar, por favor.'}},
+  {ru:'делать', pron:'délat\'',  pt:'fazer',             alt:'',              cat:'verbo',       note:'Perfectivo: сделать.',
+   ex:{ru:'Что ты <em>делаешь</em>?', pt:'O que você está <em>fazendo</em>?'}},
+];
+
+// ══════════════════════════════════════════════
+// PRONOMES DATA
+// ══════════════════════════════════════════════
+const pronouns = [
+  // PESSOAIS
+  {ru:'я',      pron:'ya',       pt:'eu',                alt:'',              cat:'pessoal',      note:'1ª pessoa singular.',
+   ex:{ru:'<em>Я</em> учу русский язык.', pt:'<em>Eu</em> estou aprendendo russo.'}},
+  {ru:'ты',     pron:'ty',       pt:'tu / você',         alt:'(informal)',    cat:'pessoal',      note:'Informal. Para amigos e familiares.',
+   ex:{ru:'<em>Ты</em> говоришь по-русски?', pt:'<em>Você</em> fala russo?'}},
+  {ru:'он',     pron:'on',       pt:'ele',               alt:'',              cat:'pessoal',      note:'Masculino singular.',
+   ex:{ru:'<em>Он</em> студент.', pt:'<em>Ele</em> é estudante.'}},
+  {ru:'она',    pron:'aná',      pt:'ela',               alt:'',              cat:'pessoal',      note:'Feminino singular.',
+   ex:{ru:'<em>Она</em> красивая.', pt:'<em>Ela</em> é bonita.'}},
+  {ru:'оно',    pron:'anó',      pt:'ele / ela (neutro)',alt:'',              cat:'pessoal',      note:'Neutro — para substantivos neutros (молоко, окно).',
+   ex:{ru:'<em>Оно</em> большое.', pt:'<em>Ele/ela</em> é grande (neutro).'}},
+  {ru:'мы',     pron:'my',       pt:'nós',               alt:'',              cat:'pessoal',      note:'',
+   ex:{ru:'<em>Мы</em> друзья.', pt:'<em>Nós</em> somos amigos.'}},
+  {ru:'вы',     pron:'vy',       pt:'vocês / o senhor',  alt:'(formal)',      cat:'pessoal',      note:'Plural informal OU singular formal. Написано com maiúscula (Вы) em cartas formais.',
+   ex:{ru:'<em>Вы</em> говорите по-английски?', pt:'O <em>senhor</em> fala inglês?'}},
+  {ru:'они',    pron:'aní',      pt:'eles / elas',       alt:'',              cat:'pessoal',      note:'3ª pessoa plural — gênero neutro.',
+   ex:{ru:'<em>Они</em> живут в Москве.', pt:'<em>Eles</em> moram em Moscou.'}},
+
+  // POSSESSIVOS
+  {ru:'мой',    pron:'moy',      pt:'meu',               alt:'(m.)',          cat:'possessivo',   note:'Declinação: мой/моя/моё/мои.',
+   ex:{ru:'Это <em>мой</em> брат.', pt:'Este é <em>meu</em> irmão.'}},
+  {ru:'моя',    pron:'mayá',     pt:'minha',             alt:'(f.)',          cat:'possessivo',   note:'Feminino de мой.',
+   ex:{ru:'<em>Моя</em> мама дома.', pt:'<em>Minha</em> mãe está em casa.'}},
+  {ru:'твой',   pron:'tvoy',     pt:'teu',               alt:'(m.)',          cat:'possessivo',   note:'Declinação: твой/твоя/твоё/твои.',
+   ex:{ru:'<em>Твой</em> кофе готов.', pt:'Seu <em>(teu)</em> café está pronto.'}},
+  {ru:'наш',    pron:'nash',     pt:'nosso',             alt:'(m.)',          cat:'possessivo',   note:'Declinação: наш/наша/наше/наши.',
+   ex:{ru:'<em>Наш</em> город большой.', pt:'<em>Nossa</em> cidade é grande.'}},
+  {ru:'ваш',    pron:'vash',     pt:'vosso / de vocês',  alt:'(m.)',          cat:'possessivo',   note:'Formal ou plural. Declinação: ваш/ваша/ваше/ваши.',
+   ex:{ru:'<em>Ваш</em> паспорт, пожалуйста.', pt:'<em>Seu</em> passaporte, por favor.'}},
+  {ru:'его',    pron:'yivó',     pt:'dele',              alt:'',              cat:'possessivo',   note:'Invariável — não muda de gênero nem número.',
+   ex:{ru:'Это <em>его</em> машина.', pt:'Este é o carro <em>dele</em>.'}},
+  {ru:'её',     pron:'yiyó',     pt:'dela',              alt:'',              cat:'possessivo',   note:'Invariável. Não confundir com её (acusativo de она = ela).',
+   ex:{ru:'Это <em>её</em> книга.', pt:'Este é o livro <em>dela</em>.'}},
+  {ru:'их',     pron:'ikh',      pt:'deles / delas',     alt:'',              cat:'possessivo',   note:'Invariável.',
+   ex:{ru:'Это <em>их</em> дом.', pt:'Esta é a casa <em>deles</em>.'}},
+  {ru:'свой',   pron:'svoy',     pt:'seu próprio',       alt:'meu próprio',   cat:'possessivo',   note:'Reflexivo possessivo — o dono É o sujeito. Я люблю свою кошку = Eu amo minha gata (minha própria).',
+   ex:{ru:'Он любит <em>свою</em> работу.', pt:'Ele ama <em>seu próprio</em> trabalho.'}},
+
+  // DEMONSTRATIVOS
+  {ru:'этот',   pron:'état',     pt:'este',              alt:'(m.)',          cat:'demonstrativo',note:'Declinação: этот/эта/это/эти.',
+   ex:{ru:'<em>Этот</em> фильм хороший.', pt:'<em>Este</em> filme é bom.'}},
+  {ru:'эта',    pron:'éta',      pt:'esta',              alt:'(f.)',          cat:'demonstrativo',note:'',
+   ex:{ru:'<em>Эта</em> книга интересная.', pt:'<em>Este</em> livro é interessante.'}},
+  {ru:'это',    pron:'éta',      pt:'isto / é',          alt:'isso',          cat:'demonstrativo',note:'Também funciona como verbo de ligação: Это Иван = Este é Ivan.',
+   ex:{ru:'<em>Это</em> моя сестра.', pt:'<em>Esta</em> é minha irmã.'}},
+  {ru:'тот',    pron:'tot',      pt:'aquele',            alt:'(m.)',          cat:'demonstrativo',note:'Declinação: тот/та/то/те. Indica distância.',
+   ex:{ru:'<em>Тот</em> человек прав.', pt:'<em>Aquela</em> pessoa tem razão.'}},
+  {ru:'такой',  pron:'takóy',    pt:'tal / tão',         alt:'desse tipo',    cat:'demonstrativo',note:'Qualitativo. Такой красивый! = Tão bonito!',
+   ex:{ru:'Я никогда не видел <em>такого</em>.', pt:'Nunca vi <em>algo assim</em>.'}},
+
+  // INTERROGATIVOS
+  {ru:'кто',    pron:'kto',      pt:'quem',              alt:'',              cat:'interrogativo',note:'Para pessoas. Declinação: кто/кого/кому/кем/ком.',
+   ex:{ru:'<em>Кто</em> ты?', pt:'<em>Quem</em> é você?'}},
+  {ru:'что',    pron:'shto',     pt:'o quê',             alt:'que',           cat:'interrogativo',note:'Para coisas. Pronuncia-se "shto", não "chto".',
+   ex:{ru:'<em>Что</em> это?', pt:'<em>O que</em> é isso?'}},
+  {ru:'какой',  pron:'kakóy',    pt:'qual / como é',     alt:'(m.)',          cat:'interrogativo',note:'Pergunta sobre qualidade ou tipo. Declinado.',
+   ex:{ru:'<em>Какой</em> у тебя вкус?', pt:'<em>Qual</em> é o seu gosto?'}},
+  {ru:'который',pron:'katóry',   pt:'qual / que',        alt:'',              cat:'interrogativo',note:'Pronome relativo — equivale ao "que" em "o livro que li".',
+   ex:{ru:'Книга, <em>которую</em> я читал.', pt:'O livro <em>que</em> eu lia.'}},
+  {ru:'сколько',pron:'skólka',   pt:'quanto',            alt:'quantos',       cat:'interrogativo',note:'Para quantidade. Сколько стоит? = Quanto custa?',
+   ex:{ru:'<em>Сколько</em> это стоит?', pt:'<em>Quanto</em> custa isso?'}},
+  {ru:'как',    pron:'kak',      pt:'como',              alt:'de que modo',   cat:'interrogativo',note:'Perguntas de modo. Также: Как дела? = Como vai?',
+   ex:{ru:'<em>Как</em> тебя зовут?', pt:'<em>Como</em> você se chama?'}},
+  {ru:'почему', pron:'pachimú',  pt:'por que',           alt:'por qual razão',cat:'interrogativo',note:'',
+   ex:{ru:'<em>Почему</em> ты плачешь?', pt:'<em>Por que</em> você está chorando?'}},
+  {ru:'зачем',  pron:'zachém',   pt:'para quê',          alt:'com que fim',   cat:'interrogativo',note:'Diferente de почему: почему = causa; зачем = finalidade.',
+   ex:{ru:'<em>Зачем</em> ты это сделал?', pt:'<em>Para quê</em> você fez isso?'}},
+
+  // INDEFINIDOS
+  {ru:'кто-то', pron:'kto-ta',   pt:'alguém',            alt:'',              cat:'indefinido',  note:'Partícula -то indica algo indefinido mas existente.',
+   ex:{ru:'<em>Кто-то</em> звонит.', pt:'<em>Alguém</em> está ligando.'}},
+  {ru:'что-то', pron:'shto-ta',  pt:'alguma coisa',      alt:'algo',          cat:'indefinido',  note:'',
+   ex:{ru:'Он сказал <em>что-то</em> странное.', pt:'Ele disse <em>algo</em> estranho.'}},
+  {ru:'где-то', pron:'gde-ta',   pt:'em algum lugar',    alt:'',              cat:'indefinido',  note:'',
+   ex:{ru:'Я видел это <em>где-то</em>.', pt:'Eu vi isso <em>em algum lugar</em>.'}},
+  {ru:'никто',  pron:'niktó',    pt:'ninguém',           alt:'',              cat:'indefinido',  note:'Sempre com negação dupla: никто не…',
+   ex:{ru:'<em>Никто</em> не пришёл.', pt:'<em>Ninguém</em> veio.'}},
+  {ru:'ничего', pron:'nichivó',  pt:'nada',              alt:'de nada',       cat:'indefinido',  note:'Genitivo de ничто. "Ничего" também = "de nada / tudo bem".',
+   ex:{ru:'— Спасибо! — <em>Ничего</em>!', pt:'— Obrigado! — <em>De nada</em>!'}},
+  {ru:'каждый', pron:'kázhdyi',  pt:'cada um',           alt:'todo',          cat:'indefinido',  note:'',
+   ex:{ru:'<em>Каждый</em> человек важен.', pt:'<em>Cada</em> pessoa importa.'}},
+  {ru:'другой', pron:'drugóy',   pt:'outro',             alt:'diferente',     cat:'indefinido',  note:'',
+   ex:{ru:'Дай мне <em>другой</em> вариант.', pt:'Me dê <em>outra</em> opção.'}},
+
+  // REFLEXIVOS
+  {ru:'себя',   pron:'sebiá',    pt:'a si mesmo',        alt:'se',            cat:'reflexivo',   note:'Não tem forma nominativa. Declinação: себя/себе/собой/о себе.',
+   ex:{ru:'Он думает только о <em>себе</em>.', pt:'Ele pensa apenas em <em>si mesmo</em>.'}},
+  {ru:'свой',   pron:'svoy',     pt:'seu próprio',       alt:'',              cat:'reflexivo',   note:'Concorda com o objeto, mas refere-se ao sujeito. Fundamental no russo!',
+   ex:{ru:'Она любит <em>своих</em> детей.', pt:'Ela ama <em>seus próprios</em> filhos.'}},
+  {ru:'-ся/-сь',pron:'-sia/-s\'',pt:'reflexivo (sufixo)',alt:'se',            cat:'reflexivo',   note:'Sufixo que torna verbos reflexivos. Учиться = ensinar-se = aprender.',
+   ex:{ru:'Я <em>учусь</em> каждый день.', pt:'Eu <em>estudo</em> (me ensino) todo dia.'}},
+];
+
+// ══════════════════════════════════════════════
+// GENERIC WORD-CARD ENGINE
+// Parametrizado para funcionar em vocab e pronouns
+// ══════════════════════════════════════════════
+function makeWordEngine(data, prefix, catRowId, sceneid, cardid, numId, numBackId,
+    frontTagId, frontWordId, frontPronId,
+    backRuId, backPronId, backMeanId, backAltId, backNoteId,
+    exRuId, exPtId, miniGridId, progLabelId, progPctId, progFillId, sndBtnId) {
+
+  let wOrder = data.map((_,i)=>i);
+  let wCurrent = 0;
+  let wFlipped = false;
+  let wActivecat = 'todos';
+  let wSeen = new Set([0]);
+
+  // Build category filter chips
+  const cats = ['todos', ...new Set(data.map(d=>d.cat))];
+  const catRow = document.getElementById(catRowId);
+  catRow.innerHTML = '';
+  cats.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'group-chip' + (c==='todos'?' active':'');
+    btn.dataset.cat = c;
+    const labels = {
+      todos:'Todos', lugar:'Lugar', tempo:'Tempo', quantidade:'Quantidade',
+      intensidade:'Intensidade', conector:'Conectores', enfase:'Ênfase',
+      negacao:'Negação', confirmacao:'Confirmação', duvida:'Dúvida',
+      preposicao:'Preposições', verbo:'Verbos', pessoal:'Pessoais',
+      possessivo:'Possessivos', demonstrativo:'Demonstrativos',
+      interrogativo:'Interrogativos', indefinido:'Indefinidos', reflexivo:'Reflexivos'
+    };
+    btn.textContent = labels[c]||c;
+    btn.onclick = () => {
+      wActivecat = c;
+      catRow.querySelectorAll('.group-chip').forEach(b=>b.classList.toggle('active', b.dataset.cat===c));
+      const filtered = data.map((_,i)=>i).filter(i=>c==='todos'||data[i].cat===c);
+      wOrder = [...filtered];
+      wCurrent = 0;
+      wSeen = new Set([0]);
+      wFlipped = false;
+      document.getElementById(cardid).classList.remove('flipped');
+      wrender();
+    };
+    catRow.appendChild(btn);
+  });
+
+  function wCurrentItem() { return data[wOrder[wCurrent]]; }
+
+  function wrender() {
+    const w = wCurrentItem();
+    const total = wOrder.length;
+    const num = String(wCurrent+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+    document.getElementById(numId).textContent = num;
+    document.getElementById(numBackId).textContent = num;
+    document.getElementById(frontWordId).textContent = w.ru;
+    document.getElementById(frontPronId).textContent = w.pron;
+    document.getElementById(backRuId).textContent = w.ru;
+    document.getElementById(backPronId).textContent = w.pron;
+    document.getElementById(backMeanId).textContent = w.pt;
+    const altEl = document.getElementById(backAltId);
+    altEl.textContent = w.alt || '';
+    altEl.style.display = w.alt ? '' : 'none';
+    const noteEl = document.getElementById(backNoteId);
+    if (w.note) { noteEl.textContent = w.note; noteEl.style.display = ''; }
+    else { noteEl.style.display = 'none'; }
+    document.getElementById(exRuId).innerHTML = w.ex.ru;
+    document.getElementById(exPtId).textContent = w.ex.pt;
+
+    // tag
+    const tagCls = 'letter-tag tag-'+w.cat;
+    const frontTagEl = document.getElementById(frontTagId);
+    frontTagEl.className = tagCls;
+    frontTagEl.textContent = w.cat;
+
+    // progress
+    const pct = Math.round((wCurrent+1)/total*100);
+    document.getElementById(progLabelId).textContent = (wCurrent+1)+' / '+total;
+    document.getElementById(progPctId).textContent = pct+'%';
+    document.getElementById(progFillId).style.width = pct+'%';
+
+    // mini grid
+    const grid = document.getElementById(miniGridId);
+    grid.innerHTML = '';
+    wOrder.forEach((wi, pos) => {
+      const cell = document.createElement('div');
+      cell.className = 'wmini-cell'
+        + (pos===wCurrent ? ' wmc-current' : '')
+        + (wSeen.has(wi) && pos!==wCurrent ? ' wmc-seen' : '');
+      cell.textContent = data[wi].ru;
+      cell.title = data[wi].ru+' — '+data[wi].pt;
+      cell.onclick = () => { wCurrent=pos; wSeen.add(wOrder[pos]); wFlipped=false; document.getElementById(cardid).classList.remove('flipped'); wrender(); };
+      grid.appendChild(cell);
+    });
+  }
+
+  function wflip() {
+    wFlipped = !wFlipped;
+    document.getElementById(cardid).classList.toggle('flipped', wFlipped);
+    if (wFlipped) {
+      setTimeout(()=>{ if(voiceReady){ const u=new SpeechSynthesisUtterance(wCurrentItem().ru);u.lang='ru-RU';if(ruVoice)u.voice=ruVoice;u.rate=0.75;speechSynthesis.cancel();speechSynthesis.speak(u); } }, 300);
+    } else {
+      speechSynthesis.cancel && speechSynthesis.cancel();
+    }
+  }
+
+  function wnav(dir) {
+    speechSynthesis.cancel && speechSynthesis.cancel();
+    wCurrent = (wCurrent+dir+wOrder.length)%wOrder.length;
+    wSeen.add(wOrder[wCurrent]);
+    wFlipped = false;
+    document.getElementById(cardid).classList.remove('flipped');
+    const sc = document.getElementById(sceneid);
+    sc.classList.remove('nav-right','nav-left');
+    void sc.offsetWidth;
+    sc.classList.add(dir>0?'nav-right':'nav-left');
+    wrender();
+  }
+
+  function wSpeak(btnId) {
+    speakText(wCurrentItem().ru, btnId);
+  }
+
+  wrender();
+  return { flip: wflip, nav: wnav, speak: wSpeak };
+}
+
+// ── Instantiate engines ──────────────────────
+let vEngine, pEngine;
+
+function initWordEngines() {
+  vEngine = makeWordEngine(
+    vocab, 'v',
+    'vcat-row','vscene','vcard','vcard-num','vcard-num-back',
+    'vfront-tag','vfront-word','vfront-pron',
+    'vback-ru','vback-pron','vback-meaning','vback-alt','vback-note',
+    'vex-ru','vex-pt','vmini-grid',
+    'vprog-label','vprog-pct','vprog-fill','vsound-btn'
+  );
+  pEngine = makeWordEngine(
+    pronouns, 'p',
+    'pcat-row','pscene','pcard','pcard-num','pcard-num-back',
+    'pfront-tag','pfront-word','pfront-pron',
+    'pback-ru','pback-pron','pback-meaning','pback-alt','pback-note',
+    'pex-ru','pex-pt','pmini-grid',
+    'pprog-label','pprog-pct','pprog-fill','psound-btn'
+  );
+}
+
+// Proxy functions called from HTML onclick / keyboard
+function vflipCard()        { vEngine && vEngine.flip(); }
+function vNavigate(d)       { vEngine && vEngine.nav(d); }
+function vSpeakCurrent(id)  { vEngine && vEngine.speak(id); }
+function pflipCard()        { pEngine && pEngine.flip(); }
+function pNavigate(d)       { pEngine && pEngine.nav(d); }
+function pSpeakCurrent(id)  { pEngine && pEngine.speak(id); }
 
 // ══════════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════════
 render();
+initWordEngines();
 </script>
 </body>
 </html>
